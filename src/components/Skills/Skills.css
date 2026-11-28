@@ -1,0 +1,4 @@
+/* Styles for the Skills section will be added here */
+.skills__box {
+  transition: border-color var(--transition-smooth);
+}

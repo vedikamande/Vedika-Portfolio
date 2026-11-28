@@ -1,0 +1,4 @@
+/* Styles for the Contact section will be added here */
+.contact__box {
+  transition: border-color var(--transition-smooth);
+}
