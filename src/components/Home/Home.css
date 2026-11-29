@@ -13,45 +13,39 @@
   align-items: center;
 }
 
-.home__greeting {
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: var(--text-secondary);
-  margin-bottom: 8px;
-  text-wrap: balance;
-}
-
 .home__title {
-  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-size: clamp(2rem, 4.5vw, 2.85rem);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.18;
   letter-spacing: -0.025em;
   color: var(--text-primary);
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   text-wrap: balance;
 }
 
 .home__role {
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: #d4d4d4;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--accent-blue-soft);
+  margin-bottom: 16px;
+}
+
+.home__intro {
+  max-width: 54ch;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
   margin-bottom: 32px;
   text-wrap: pretty;
 }
 
 .home__nav {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 28px;
-}
-
-.home__nav-row {
-  display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
+  max-width: 660px;
+  margin-bottom: 28px;
 }
 
 .home__socials {
@@ -63,17 +57,16 @@
     padding: 40px 0;
   }
 
-  .home__greeting,
   .home__role {
-    font-size: 1rem;
+    font-size: 1.02rem;
   }
 
-  .home__role {
+  .home__intro {
+    font-size: 0.94rem;
     margin-bottom: 24px;
   }
 
-  .home__nav,
-  .home__nav-row {
+  .home__nav {
     gap: 8px;
   }
 }

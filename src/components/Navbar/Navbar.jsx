@@ -17,9 +17,6 @@ function Navbar() {
               {item.label}
             </Link>
           ))}
-          <Link to="/resume" className="outline-btn outline-btn--sm">
-            Resume
-          </Link>
         </div>
       </div>
     </nav>

@@ -3,34 +3,28 @@
 
 export const portfolioInfo = {
   name: 'Vedika Mande',
-  greeting: 'Hello, there!',
-  headline: 'This is Vedika Mande!',
-  role: "I'm an aspiring Full Stack Developer",
+  headline: "Hello, I'm Vedika Mande.",
+  role: 'Aspiring Full Stack Developer',
+  shortIntro:
+    'MCA student from Pune, Maharashtra, India, building practical web applications with React, Python, Flask, and SQL.',
   location: 'Pune, Maharashtra, India',
   // Place your real PDF file inside the public/ folder (e.g., public/resume.pdf)
   resumeUrl: '/resume.pdf',
-  // Replace or add your actual GitHub and LinkedIn profile links
   socialLinks: {
     github: 'https://github.com/vedikamande',
     linkedin: 'https://www.linkedin.com/in/vedikamande14',
   },
 };
 
-export const homeButtonRows = [
-  [
-    { id: 'projects', label: 'Projects', to: '/projects' },
-    { id: 'about', label: 'About Me', to: '/about' },
-    { id: 'skills', label: 'Skills', to: '/skills' },
-  ],
-  [
-    { id: 'education', label: 'Education', to: '/education' },
-    { id: 'experience', label: 'Experience', to: '/experience' },
-    { id: 'contact', label: 'Contact', to: '/contact' },
-  ],
+export const homeButtons = [
+  { id: 'about', label: 'About', to: '/about' },
+  { id: 'skills', label: 'Skills', to: '/skills' },
+  { id: 'education', label: 'Education', to: '/education' },
+  { id: 'projects', label: 'Projects', to: '/projects' },
+  { id: 'experience', label: 'Experience', to: '/experience' },
+  { id: 'resume', label: 'Resume', to: '/resume' },
+  { id: 'contact', label: 'Contact', to: '/contact' },
 ];
-
-// Flat list kept for Navbar compatibility
-export const homeButtons = homeButtonRows.flat();
 
 export const educationRecords = [
   {
@@ -132,27 +126,27 @@ export const aboutData = {
 
 export const skillsData = {
   heading: 'My Technical Skills',
-  subtitle: 'Technologies and tools I learn and use as an MCA student and aspiring developer.',
+  subtitle: 'Core beginner-level technologies and tools I use.',
   categories: [
     {
-      title: 'Frontend Development',
+      title: 'Frontend',
       items: [
-        { id: 'html5', name: 'HTML5' },
-        { id: 'css3', name: 'CSS3' },
+        { id: 'html5', name: 'HTML' },
+        { id: 'css3', name: 'CSS' },
         { id: 'javascript', name: 'JavaScript' },
         { id: 'react', name: 'React.js' },
       ],
     },
     {
-      title: 'Backend Development',
+      title: 'Backend',
       items: [
         { id: 'python', name: 'Python' },
-        { id: 'flask', name: 'Flask (Basics)' },
+        { id: 'flask', name: 'Flask Basics' },
         { id: 'rest-api', name: 'REST API Basics' },
       ],
     },
     {
-      title: 'Programming Languages',
+      title: 'Programming',
       items: [
         { id: 'python', name: 'Python' },
         { id: 'java', name: 'Java' },
@@ -168,23 +162,16 @@ export const skillsData = {
       ],
     },
     {
-      title: 'Cloud Computing',
-      items: [{ id: 'aws', name: 'AWS (Basics)' }],
+      title: 'Cloud',
+      items: [{ id: 'aws', name: 'AWS Basics' }],
     },
     {
-      title: 'Development Tools',
+      title: 'Tools',
       items: [
         { id: 'git', name: 'Git' },
         { id: 'github', name: 'GitHub' },
-        { id: 'vscode', name: 'Visual Studio Code' },
+        { id: 'vscode', name: 'VS Code' },
         { id: 'postman', name: 'Postman' },
-      ],
-    },
-    {
-      title: 'Other Skills',
-      items: [
-        { id: 'responsive', name: 'Responsive Web Design' },
-        { id: 'json', name: 'JSON' },
       ],
     },
   ],
@@ -241,10 +228,10 @@ export const experienceData = {
       description:
         'Collaborated with a team to design and develop a Placement Consultancy Website using Wix. The website aimed to connect students with recruiters and provide placement support services.',
       responsibilities: [
-        'Participated in designing and developing a Placement Consultancy Website using Wix as part of a team project.',
-        'Prepared professional project documents and content plans using MS Word.',
-        'Created and presented the project pitch using MS PowerPoint, explaining the project goals, features, and expected outcomes.',
-        'Improved teamwork, documentation, communication, and presentation skills.',
+        'Collaborated with a team to develop a Placement Consultancy Website using Wix.',
+        'Prepared professional documents and content plans using MS Word.',
+        'Created and presented the project pitch using MS PowerPoint.',
+        'Improved teamwork, documentation, and presentation skills.',
       ],
     },
   ],
