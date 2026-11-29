@@ -10,22 +10,24 @@
   padding: 0;
 }
 
-/* Smooth scrolling across anchor links */
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  color-scheme: dark;
 }
 
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-primary);
-  background-image:
-    radial-gradient(circle at 15% 15%, rgba(147, 51, 234, 0.14), transparent 35%),
-    radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.1), transparent 35%);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.65;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
 }
 
 a {
@@ -45,34 +47,84 @@ ul {
   padding: 0 24px;
 }
 
-/* Shared section spacing */
-.section {
-  padding: 88px 0;
-  scroll-margin-top: 72px;
+.container--wide {
+  max-width: 1040px;
 }
 
-/* Reusable purple gradient text helper */
-.gradient-text {
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Balanced centered layout for each standalone page */
+.section {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 0;
+  text-align: center;
+}
+
+/* Shared rounded outline button with smooth invert + slight scale hover */
+.outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.outline-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--bg-primary);
+  transform: scale(1.04);
+}
+
+.outline-btn:active {
+  transform: scale(0.98);
+}
+
+.outline-btn:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+.outline-btn--sm {
+  padding: 8px 18px;
+  font-size: 0.88rem;
+}
+
+.outline-btn--disabled {
+  border-color: var(--border-color);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.outline-btn--disabled:hover {
+  background-color: transparent;
+  color: var(--text-muted);
+  transform: none;
 }
 
 /* Tablet breakpoint */
-@media (max-width: 1024px) {
+@media (max-width: 960px) {
   .section {
-    padding: 72px 0;
+    padding: 56px 0;
   }
 }
 
 /* Mobile breakpoint */
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   .container {
-    padding: 0 18px;
+    padding: 0 20px;
   }
 
   .section {
-    padding: 56px 0;
+    padding: 48px 0;
   }
 }

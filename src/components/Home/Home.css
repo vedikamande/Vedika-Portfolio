@@ -1,42 +1,93 @@
 .home {
-  min-height: calc(100vh - 70px);
+  min-height: calc(100vh - 80px);
   display: flex;
   align-items: center;
+  justify-content: center;
+  padding: 56px 0;
+  text-align: center;
 }
 
 .home__content {
-  text-align: center;
-  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.home__badge {
-  display: inline-block;
-  padding: 6px 14px;
-  margin-bottom: 18px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  color: var(--accent-light);
-  background-color: rgba(147, 51, 234, 0.14);
-  border: 1px solid var(--border-color);
+.home__greeting {
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-wrap: balance;
 }
 
 .home__title {
-  font-size: 3rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 600;
   line-height: 1.15;
-  margin-bottom: 16px;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  text-wrap: balance;
+  animation: fadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.home__subtitle {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
+.home__role {
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: #d4d4d4;
+  margin-bottom: 32px;
+  text-wrap: pretty;
+  animation: slideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
-@media (max-width: 768px) {
-  .home__title {
-    font-size: 2.15rem;
+/* Centered navigation rows */
+.home__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.home__nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Subtle diagonal shift on Resume external-tab icon hover */
+.home__resume-icon {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home__resume-btn:hover .home__resume-icon {
+  transform: translate(2px, -2px);
+}
+
+.home__socials {
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .home {
+    padding: 40px 0;
   }
 
-  .home__subtitle {
+  .home__greeting,
+  .home__role {
     font-size: 1rem;
+  }
+
+  .home__role {
+    margin-bottom: 24px;
+  }
+
+  .home__nav,
+  .home__nav-row {
+    gap: 8px;
   }
 }

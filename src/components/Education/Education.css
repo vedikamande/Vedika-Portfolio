@@ -1,4 +1,65 @@
-/* Styles for the Education section will be added here */
-.education__box {
-  transition: border-color var(--transition-smooth);
+.education__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.education__card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 28px 24px;
+  animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.education__card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.education__degree {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+
+.education__university {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.education__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.education__badge {
+  padding: 4px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.education__badge--active {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+@media (max-width: 600px) {
+  .education__card {
+    padding: 22px 18px;
+  }
+
+  .education__degree {
+    font-size: 1.05rem;
+  }
 }

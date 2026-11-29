@@ -1,12 +1,28 @@
 import SectionWrapper from '../common/SectionWrapper';
+import { skillsData } from '../../data/portfolioData';
 import './Skills.css';
 
-// Starter placeholder for the Skills section
+// Dedicated Skills page at /skills
 function Skills() {
   return (
-    <SectionWrapper id="skills" title="Skills" subtitle="Technical skills and tools will go here.">
-      <div className="section-placeholder skills__box">
-        Skills section component ready in <code>src/components/Skills/Skills.jsx</code>.
+    <SectionWrapper id="skills" title={skillsData.heading}>
+      <div className="skills__groups">
+        {skillsData.categories.map((category, index) => (
+          <section
+            key={category.title}
+            className="skills__group"
+            style={{ animationDelay: `${index * 0.06}s` }}
+          >
+            <h3 className="skills__category">{category.title}</h3>
+            <ul className="skills__list">
+              {category.items.map((skill) => (
+                <li key={skill} className="skills__tag">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </SectionWrapper>
   );

@@ -1,0 +1,27 @@
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-links__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  transition: color var(--transition-fast);
+}
+
+.social-links__item svg {
+  width: 18px;
+  height: 18px;
+}
+
+.social-links__item:hover {
+  color: var(--text-primary);
+}

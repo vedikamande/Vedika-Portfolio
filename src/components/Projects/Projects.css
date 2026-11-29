@@ -1,4 +1,80 @@
-/* Styles for the Projects section will be added here */
-.projects__box {
-  transition: border-color var(--transition-smooth);
+/* Clean two-column grid on desktop */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.projects__card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px;
+  background-color: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  text-align: left;
+  animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.projects__card:hover {
+  border-color: rgba(59, 130, 246, 0.6);
+  transform: translateY(-3px);
+}
+
+.projects__header {
+  margin-bottom: 12px;
+}
+
+.projects__name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.projects__title {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #93c5fd;
+}
+
+.projects__description {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  text-wrap: pretty;
+}
+
+.projects__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.projects__tech-tag {
+  padding: 4px 12px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: var(--radius-pill);
+  color: #bfdbfe;
+  font-size: 0.82rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.projects__card:hover .projects__tech-tag {
+  border-color: rgba(59, 130, 246, 0.6);
+}
+
+/* Mobile: one project per row */
+@media (max-width: 768px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .projects__card {
+    padding: 22px 18px;
+  }
 }
