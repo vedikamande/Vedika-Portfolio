@@ -70,12 +70,13 @@ ul {
   font-weight: 500;
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast),
-    border-color var(--transition-fast);
+    border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .outline-btn:hover {
   background-color: var(--bg-hover);
   color: var(--bg-primary);
+  transform: translateY(-1px);
 }
 
 .outline-btn:focus-visible {

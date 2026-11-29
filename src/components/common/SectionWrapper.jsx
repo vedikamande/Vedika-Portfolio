@@ -8,6 +8,7 @@ function SectionWrapper({
   title,
   subtitle,
   wide = false,
+  hideHeading = false,
   showHomeButton = true,
   children,
 }) {
@@ -21,7 +22,7 @@ function SectionWrapper({
             </Link>
           </div>
         )}
-        <SectionHeading title={title} subtitle={subtitle} />
+        {!hideHeading && <SectionHeading title={title} subtitle={subtitle} />}
         {children}
       </div>
     </section>

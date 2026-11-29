@@ -1,108 +1,156 @@
-import { useState } from 'react';
 import SectionWrapper from '../common/SectionWrapper';
 import { aboutData } from '../../data/portfolioData';
 import './About.css';
 
-// Dedicated About page at /about
+// Dedicated About Me page at /about matching the 5-section structure
 function About() {
-  const [photoMissing, setPhotoMissing] = useState(false);
+  const {
+    eyebrow,
+    heading,
+    subtitle,
+    photoUrl,
+    profile,
+    experienceHeading,
+    experience,
+    educationHeading,
+    educationCards,
+    certificationsHeading,
+    certifications,
+  } = aboutData;
 
   return (
-    <SectionWrapper id="about" title={aboutData.heading} subtitle={aboutData.subtitle}>
+    <SectionWrapper id="about" wide hideHeading>
+      {/* SECTION 1: About Me Header */}
+      <header className="about__header">
+        <span className="about__eyebrow">{eyebrow}</span>
+        <h1 className="about__heading">{heading}</h1>
+        <p className="about__subtitle">{subtitle}</p>
+      </header>
+
       <div className="about__sections">
-        {/* 1. Profile Section */}
-        <section className="about__profile" aria-label="Profile overview">
+        {/* SECTION 2: Two-Column Profile Introduction */}
+        <section className="about__profile" aria-label="Profile introduction">
+          <div className="about__profile-info">
+            <h2 className="about__name">{profile.name}</h2>
+            <p className="about__intro">{profile.introduction}</p>
+
+            <dl className="about__info-list">
+              <div className="about__info-row">
+                <dt className="about__info-label">Location</dt>
+                <dd className="about__info-value">{profile.location}</dd>
+              </div>
+              <div className="about__info-row">
+                <dt className="about__info-label">Email</dt>
+                <dd className="about__info-value">
+                  <a href={`mailto:${profile.email}`} className="about__info-link">
+                    {profile.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="about__info-row">
+                <dt className="about__info-label">LinkedIn</dt>
+                <dd className="about__info-value">
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="about__info-link"
+                  >
+                    {profile.linkedin}
+                  </a>
+                </dd>
+              </div>
+              <div className="about__info-row">
+                <dt className="about__info-label">GitHub</dt>
+                <dd className="about__info-value">
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="about__info-link"
+                  >
+                    {profile.github}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
           <div className="about__photo-wrap">
-            <div className="about__photo-frame">
-              {!photoMissing ? (
-                <img
-                  src={aboutData.photoUrl}
-                  alt={aboutData.profile.name}
-                  className="about__photo"
-                  onError={() => setPhotoMissing(true)}
-                />
-              ) : (
-                <div className="about__photo-placeholder">
-                  <span>Photo unavailable</span>
-                </div>
-              )}
+            <div className="about__photo-circle">
+              <img src={photoUrl} alt={profile.name} className="about__photo" />
             </div>
           </div>
-
-          <div className="about__profile-info">
-            <h3 className="about__name">{aboutData.profile.name}</h3>
-            <p className="about__role">{aboutData.profile.role}</p>
-            <p className="about__meta">
-              {aboutData.profile.location} &middot; {aboutData.profile.education}
-            </p>
-            <p className="about__description">{aboutData.profile.introduction}</p>
-          </div>
         </section>
 
-        {/* 2. Personal Details */}
-        <section className="about__block" aria-labelledby="about-details-heading">
-          <h3 id="about-details-heading" className="about__subheading">
-            {aboutData.personalDetailsHeading}
-          </h3>
+        {/* SECTION 3: Wide Work Experience Card */}
+        <section className="about__section" aria-labelledby="about-experience-heading">
+          <h2 id="about-experience-heading" className="about__section-title">
+            {experienceHeading}
+          </h2>
 
-          <dl className="about__details-grid">
-            {aboutData.details.map((item) => (
-              <div key={item.label} className="about__detail-row">
-                <dt className="about__label">{item.label}</dt>
-                <dd className="about__value">{item.value}</dd>
+          <article className="about__exp-card">
+            <div className="about__exp-header">
+              <div>
+                <h3 className="about__exp-role">{experience.role}</h3>
+                <p className="about__exp-project">
+                  {experience.project} &middot; Platform: {experience.platform}
+                </p>
               </div>
-            ))}
-          </dl>
+
+              <div className="about__exp-meta">
+                <span className="about__exp-duration">{experience.duration}</span>
+                <span className="about__exp-type">{experience.type}</span>
+              </div>
+            </div>
+
+            <ul className="about__exp-points">
+              {experience.responsibilities.map((item) => (
+                <li key={item} className="about__exp-point">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
         </section>
 
-        {/* 3. Education Timeline */}
-        <section className="about__block" aria-labelledby="about-education-heading">
-          <h3 id="about-education-heading" className="about__subheading">
-            {aboutData.educationHeading}
-          </h3>
+        {/* SECTION 4: Two-Column Education Cards */}
+        <section className="about__section" aria-labelledby="about-education-heading">
+          <h2 id="about-education-heading" className="about__section-title">
+            {educationHeading}
+          </h2>
 
-          <div className="about__timeline">
-            {aboutData.educationTimeline.map((item) => (
-              <article key={item.id} className="about__timeline-item">
-                <div className="about__timeline-top">
-                  <h4 className="about__timeline-degree">{item.degree}</h4>
-                  <span className="about__timeline-duration">{item.duration}</span>
+          <div className="about__edu-grid">
+            {educationCards.map((item) => (
+              <article key={item.id} className="about__edu-card">
+                <span className="about__edu-level">{item.level}</span>
+                <h3 className="about__edu-school">{item.institution}</h3>
+                {item.degree && <p className="about__edu-degree">{item.degree}</p>}
+                <p className="about__edu-duration">{item.duration}</p>
+
+                <div className="about__edu-meta">
+                  <span className="about__edu-score">{item.score}</span>
+                  {item.status && <span className="about__edu-status">{item.status}</span>}
                 </div>
-                <p className="about__timeline-school">
-                  {item.institution}
-                  {item.stream ? ` · ${item.stream}` : ''}
-                </p>
-                <p className="about__timeline-score">
-                  <span>{item.score}</span>
-                  {item.status && (
-                    <span className="about__timeline-status"> &middot; {item.status}</span>
-                  )}
-                </p>
               </article>
             ))}
           </div>
         </section>
 
-        {/* 4. Certifications */}
-        <section className="about__block" aria-labelledby="about-certifications-heading">
-          <h3 id="about-certifications-heading" className="about__subheading">
-            {aboutData.certificationsHeading}
-          </h3>
+        {/* SECTION 5: Vertical List of Horizontal Certification Rows */}
+        <section className="about__section" aria-labelledby="about-certifications-heading">
+          <h2 id="about-certifications-heading" className="about__section-title">
+            {certificationsHeading}
+          </h2>
 
-          <div className="about__cert-grid">
-            {aboutData.certifications.map((cert) => (
-              <article key={cert.id} className="about__cert-item">
-                <h4 className="about__cert-title">{cert.title}</h4>
-                <ul className="about__cert-points">
-                  {cert.points.map((point) => (
-                    <li key={point} className="about__cert-point">
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </article>
+          <ul className="about__cert-list">
+            {certifications.map((cert) => (
+              <li key={cert.id} className="about__cert-row">
+                <span className="about__cert-title">{cert.title}</span>
+                <span className="about__cert-issuer">{cert.issuer}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       </div>
     </SectionWrapper>

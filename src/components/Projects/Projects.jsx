@@ -12,8 +12,12 @@ function Projects() {
       wide
     >
       <div className="projects__grid">
-        {projectsData.items.map((project) => (
-          <article key={project.id} className="projects__item">
+        {projectsData.items.map((project, index) => (
+          <article
+            key={project.id}
+            className="projects__item"
+            style={{ animationDelay: `${index * 0.08}s` }}
+          >
             <h3 className="projects__name">{project.name}</h3>
             <p className="projects__title">{project.title}</p>
             <p className="projects__description">{project.description}</p>

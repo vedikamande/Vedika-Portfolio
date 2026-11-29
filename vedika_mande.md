@@ -2,9 +2,9 @@
 
 ## Overview of Changes (Editorial Minimalist Polish)
 
-Refined the entire multi-page React portfolio (`vedika-portfolio`) so every page looks calm, intentional, and authentically human-crafted while preserving all personal data, photograph (`/images/profile.jpg`), resume PDF (`/resume.pdf`), and multi-page routes:
+Refined the entire multi-page React portfolio (`vedika-portfolio`) so every page looks calm, intentional, and authentically human-crafted while preserving all personal data, photograph (`/passport_image.jpeg`), resume PDF (`/resume.pdf`), and multi-page routes:
 - **Removed unnecessary boxes, pill wrappers, and decorative clutter**: Replaced card containers and uppercase pill badges across `About`, `Skills`, `Education`, `Projects`, `Experience`, `Resume`, and `Contact` with open black (`#000000`) typography, quiet `1px` hairlines (`rgba(255, 255, 255, 0.14)`), subtle blue accents (`#60a5fa`, `#93c5fd`), and `tabular-nums` alignment.
-- **Minimal Motion**: Kept a single calm `fadeIn` transition on `.page-enter` (`0.3s ease`) and immediate color/border hover transitions (`0.18s ease`), removing per-item `slideUp` choreography and hover `translateY` lifts.
+- **Redesigned About Page (`/about`)**: Structured into five sections: (1) centered `"GET TO KNOW ME"` header (`"About Me"`, `"Aspiring Full Stack Developer"`), (2) two-column Profile introduction (personal details + clickable Email/LinkedIn/GitHub on left, `260px` circular `/passport_image.jpeg` on right), (3) wide `Work Experience` card (`Placement Consultancy Website`, `Wix`, `January 2025 – April 2025`, `Academic / Team Project`), (4) two-column `Education` cards (`Master's Degree`, `Bachelor's Degree`, `12th HSC`, `10th SSC`), and (5) vertical list of full-width horizontal `Certifications` rows without fake links. Other pages (`Home`, `Skills`, `Education`, `Projects`, `Experience`, `Resume`, `Contact`) remain untouched.
 - **Simplified Home & Skills**: Updated `Home` (`/`) to display `"Hello, I'm Vedika Mande."`, `"Aspiring Full Stack Developer"`, a concise intro, and 7 route buttons (`About`, `Skills`, `Education`, `Projects`, `Experience`, `Resume`, `Contact`). Streamlined `Skills` (`/skills`) to 6 fresher-focused categories (`Frontend`, `Backend`, `Programming`, `Database`, `Cloud`, `Tools`) and concise `Experience` responsibilities.
 
 ---
@@ -73,7 +73,7 @@ Static frontend configuration (no backend, database, or AI features):
 | :--- | :--- | :--- | :--- |
 | `portfolioInfo` | `Object` | `name`, `headline`, `role`, `shortIntro`, `location`, `resumeUrl`, `socialLinks: { github, linkedin }` | Hero text, location, resume path, and GitHub/LinkedIn URLs (`vedikamande` & `vedikamande14`) |
 | `homeButtons` | `Array<Object>` | `id: string`, `label: string`, `to: string` | Ordered route buttons (`About`..`Contact`) used by `Home` and `Navbar` |
-| `aboutData` | `Object` | `heading`, `subtitle`, `photoUrl`, `profile`, `personalDetailsHeading`, `details`, `educationHeading`, `educationTimeline`, `certificationsHeading`, `certifications` | Two-column `/about` profile, 6 personal details, 4-entry Education timeline, and 4 Certifications |
+| `aboutData` | `Object` | `eyebrow`, `heading`, `subtitle`, `photoUrl`, `profile`, `experienceHeading`, `experience`, `educationHeading`, `educationCards`, `certificationsHeading`, `certifications` | `/about` header, profile info + links, Work Experience wide card, 2-col Education cards, and 4 horizontal Certification rows |
 | `skillsData` | `Object` | `heading`, `subtitle`, `categories: Array<{ title, items: Array<{ id, name }> }>` | 6 fresher skill categories (`Frontend`, `Backend`, `Programming`, `Database`, `Cloud`, `Tools`) |
 | `educationRecords` | `Array<Object>` | `id, degree, institution, stream, duration, status, score` | Single source of truth for MCA, BCS, HSC (PCMB), and SSC records |
 | `educationData` | `Object` | `heading`, `subtitle`, `items` | Uses `educationRecords` for `/education` vertical timeline |
@@ -92,5 +92,6 @@ Static frontend configuration (no backend, database, or AI features):
 | `SectionWrapper` | `title` | `string` | Yes | Passed to `SectionHeading` |
 | `SectionWrapper` | `subtitle` | `string` | No | Passed to `SectionHeading` |
 | `SectionWrapper` | `wide` | `boolean` | No | Expands container to `920px` when `true` (default `false`) |
+| `SectionWrapper` | `hideHeading` | `boolean` | No | Hides default `SectionHeading` when a page renders a custom centered header |
 | `SectionWrapper` | `showHomeButton` | `boolean` | No | Renders top `<Link to="/">Home</Link>` (default `true`) |
 | `SectionWrapper` | `children` | `ReactNode` | Yes | Page body content |

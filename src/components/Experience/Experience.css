@@ -9,6 +9,7 @@
 
 .experience__item {
   position: relative;
+  animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
 }
 
 .experience__item::before {

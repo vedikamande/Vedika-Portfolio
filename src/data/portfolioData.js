@@ -66,60 +66,94 @@ export const educationRecords = [
 ];
 
 export const aboutData = {
+  eyebrow: 'GET TO KNOW ME',
   heading: 'About Me',
-  subtitle: 'Aspiring Full Stack Developer • Pune, Maharashtra, India',
-  // Personal photograph path served from public/images/profile.jpg
-  photoUrl: '/images/profile.jpg',
+  subtitle: 'Aspiring Full Stack Developer',
+  photoUrl: '/passport_image.jpeg',
   profile: {
     name: 'Vedika Mande',
     role: 'Aspiring Full Stack Developer',
-    location: 'Pune, Maharashtra, India',
-    education: 'MCA Student at Vishwakarma University',
     introduction:
-      'I am an MCA student and aspiring Full Stack Developer passionate about building practical and user-friendly web applications. I enjoy learning new technologies, solving problems, and improving my programming skills through hands-on projects. I am interested in frontend development, backend development, database management, and cloud computing.',
+      'I am an MCA student and aspiring Full Stack Developer interested in building web applications. I have beginner-level knowledge of HTML, CSS, JavaScript, React, Python, Flask, and SQL. I enjoy learning new technologies and developing practical projects.',
+    location: 'Pune, Maharashtra, India',
+    email: 'vedikamande14@gmail.com',
+    github: 'https://github.com/vedikamande',
+    linkedin: 'https://www.linkedin.com/in/vedikamande14',
   },
-  personalDetailsHeading: 'Personal Details',
-  details: [
-    { label: 'Full Name', value: 'Vedika Mande' },
-    { label: 'Location', value: 'Pune, Maharashtra, India' },
-    { label: 'Degree', value: 'Master of Computer Applications' },
-    { label: 'University', value: 'Vishwakarma University' },
-    { label: 'Graduation', value: '2027 (Expected)' },
-    { label: 'Career Interest', value: 'Full Stack Development' },
-  ],
+  experienceHeading: 'Work Experience',
+  experience: {
+    role: 'Website Development Team Member',
+    project: 'Placement Consultancy Website',
+    platform: 'Wix',
+    duration: 'January 2025 – April 2025',
+    type: 'Academic / Team Project',
+    responsibilities: [
+      'Collaborated with a team to design and develop a Placement Consultancy Website using Wix.',
+      'Created professional documents and content plans using MS Word.',
+      'Designed and presented the project pitch using MS PowerPoint.',
+      'Improved teamwork, documentation, and presentation skills.',
+    ],
+  },
   educationHeading: 'Education',
-  educationTimeline: educationRecords,
+  educationCards: [
+    {
+      id: 'mca',
+      level: "Master's Degree",
+      institution: 'Vishwakarma University',
+      degree: 'Master of Computer Applications (MCA)',
+      duration: 'August 2025 – May 2027',
+      status: 'Currently Pursuing',
+      score: 'CGPA: 9.2',
+    },
+    {
+      id: 'bcs',
+      level: "Bachelor's Degree",
+      institution: 'MGM University',
+      degree: 'Bachelor of Computer Science (BCS)',
+      duration: 'September 2022 – May 2025',
+      status: '',
+      score: 'CGPA: 8.13',
+    },
+    {
+      id: 'hsc',
+      level: 'Higher Secondary Certificate (12th)',
+      institution: 'Deogiri College',
+      degree: 'Science (PCMB)',
+      duration: 'March 2022',
+      status: '',
+      score: '76.33%',
+    },
+    {
+      id: 'ssc',
+      level: 'Secondary School Certificate (10th)',
+      institution: 'S.B. High School',
+      degree: '',
+      duration: 'March 2020',
+      status: '',
+      score: '88.20%',
+    },
+  ],
   certificationsHeading: 'Certifications',
   certifications: [
     {
       id: 'klic-java',
-      title: 'KLiC Java Programming – MKCL',
-      points: [
-        'Completed 120-hour Core Java certification.',
-        'Covered Java fundamentals, OOP concepts, SQL, and IDE tools.',
-      ],
+      title: 'KLiC Java Programming Certification – MKCL',
+      issuer: 'MKCL',
     },
     {
       id: 'hackerrank-sql',
       title: 'HackerRank SQL (Basic)',
-      points: [
-        'SQL queries and database fundamentals.',
-        'Data retrieval, filtering, sorting, and joins.',
-      ],
+      issuer: 'HackerRank',
     },
     {
       id: 'infosys-python',
       title: 'Infosys Springboard – Basics of Python',
-      points: [
-        'Python variables, data types, control statements, loops, functions, and problem-solving.',
-      ],
+      issuer: 'Infosys Springboard',
     },
     {
       id: 'great-learning-oop',
       title: 'Great Learning – Basics of Object-Oriented Programming',
-      points: [
-        'Classes, objects, encapsulation, inheritance, and polymorphism.',
-      ],
+      issuer: 'Great Learning',
     },
   ],
 };

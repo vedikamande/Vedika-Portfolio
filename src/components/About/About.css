@@ -1,39 +1,133 @@
+/* SECTION 1: Centered About Me Header */
+.about__header {
+  text-align: center;
+  margin-bottom: 56px;
+  animation: fadeIn 0.4s ease both;
+}
+
+.about__eyebrow {
+  display: inline-block;
+  padding: 5px 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  color: var(--accent-blue-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.about__heading {
+  font-size: clamp(2.15rem, 4.5vw, 3rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.about__subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
 .about__sections {
   display: flex;
   flex-direction: column;
-  gap: 52px;
+  gap: 56px;
 }
 
-.about__subheading {
-  font-size: 1.15rem;
-  font-weight: 600;
+.about__section {
+  animation: fadeIn 0.45s ease both;
+}
+
+.about__section-title {
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+  font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
 }
 
-/* 1. Two-Column Profile Section */
+/* SECTION 2: Two-Column Profile Introduction */
 .about__profile {
   display: grid;
-  grid-template-columns: 200px 1fr;
-  align-items: start;
-  gap: 32px;
+  grid-template-columns: 1.35fr 0.65fr;
+  align-items: center;
+  gap: 44px;
+  animation: fadeIn 0.45s ease both;
+}
+
+.about__name {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.about__intro {
+  color: #d4d4d4;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  margin-bottom: 24px;
+  text-wrap: pretty;
+}
+
+.about__info-list {
+  border-top: 1px solid var(--border-color);
+}
+
+.about__info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.about__info-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.about__info-value {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  text-align: right;
+  word-break: break-word;
+}
+
+.about__info-link {
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--accent-border);
+  padding-bottom: 1px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.about__info-link:hover {
+  color: var(--accent-blue-soft);
+  border-bottom-color: var(--accent-blue);
 }
 
 .about__photo-wrap {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
-.about__photo-frame {
-  width: 200px;
-  aspect-ratio: 1135 / 1280;
-  border-radius: 10px;
+.about__photo-circle {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 2px solid var(--accent-border);
+  animation: fadeIn 0.5s ease both;
   transition: border-color var(--transition-fast);
 }
 
-.about__photo-frame:hover {
+.about__photo-circle:hover {
   border-color: var(--accent-blue);
 }
 
@@ -45,190 +139,241 @@
   display: block;
 }
 
-.about__photo-placeholder {
-  width: 100%;
-  height: 100%;
+/* SECTION 3: Wide Work Experience Card */
+.about__exp-card {
+  padding: 28px;
+  background-color: #080a0f;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  transition: border-color var(--transition-fast);
+}
+
+.about__exp-card:hover {
+  border-color: var(--accent-border);
+}
+
+.about__exp-header {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-}
-
-.about__name {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 4px;
-}
-
-.about__role {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--accent-blue-soft);
-  margin-bottom: 8px;
-}
-
-.about__meta {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  margin-bottom: 16px;
-}
-
-.about__description {
-  color: #d4d4d4;
-  font-size: 0.98rem;
-  line-height: 1.75;
-  text-wrap: pretty;
-}
-
-/* 2. Personal Details */
-.about__details-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0 32px;
-  border-top: 1px solid var(--border-color);
-}
-
-.about__detail-row {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 14px 0;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
   border-bottom: 1px solid var(--border-color);
 }
 
-.about__label {
-  color: var(--text-muted);
-  font-size: 0.82rem;
-  font-weight: 500;
-}
-
-.about__value {
+.about__exp-role {
+  font-size: 1.15rem;
+  font-weight: 600;
   color: var(--text-primary);
-  font-size: 0.95rem;
-}
-
-/* 3. Education Vertical Timeline */
-.about__timeline {
-  position: relative;
-  padding-left: 24px;
-  border-left: 1px solid var(--accent-border);
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-.about__timeline-item {
-  position: relative;
-}
-
-.about__timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -29px;
-  top: 7px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: var(--bg-primary);
-  border: 2px solid var(--accent-blue);
-}
-
-.about__timeline-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 16px;
   margin-bottom: 4px;
 }
 
-.about__timeline-degree {
-  font-size: 1.02rem;
-  font-weight: 600;
+.about__exp-project {
+  font-size: 0.95rem;
+  color: var(--accent-blue-soft);
+}
+
+.about__exp-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+}
+
+.about__exp-duration {
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
-.about__timeline-duration {
-  font-size: 0.88rem;
-  font-variant-numeric: tabular-nums;
+.about__exp-type {
+  font-size: 0.82rem;
   color: var(--text-secondary);
 }
 
-.about__timeline-school {
+.about__exp-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about__exp-point {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.about__exp-point::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-blue);
+}
+
+/* SECTION 4: Two-Column Education Cards */
+.about__edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.about__edu-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background-color: #080a0f;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  transition: border-color var(--transition-fast);
+}
+
+.about__edu-card:hover {
+  border-color: var(--accent-border);
+}
+
+.about__edu-level {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-blue-soft);
+  margin-bottom: 6px;
+}
+
+.about__edu-school {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.about__edu-degree {
   font-size: 0.94rem;
   color: var(--text-secondary);
   margin-bottom: 4px;
 }
 
-.about__timeline-score {
+.about__edu-duration {
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.about__edu-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.about__edu-score {
   font-size: 0.88rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent-blue-soft);
-  font-weight: 500;
 }
 
-.about__timeline-status {
+.about__edu-status {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.about__edu-status::before {
+  content: '· ';
   color: var(--text-muted);
-  font-weight: 400;
 }
 
-/* 4. Certifications */
-.about__cert-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px 32px;
+/* SECTION 5: Certifications Full-Width Horizontal Rows */
+.about__cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.about__cert-item {
-  padding-top: 16px;
-  border-top: 1px solid var(--border-color);
+.about__cert-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  background-color: #080a0f;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition: border-color var(--transition-fast);
+}
+
+.about__cert-row:hover {
+  border-color: var(--accent-border);
 }
 
 .about__cert-title {
-  font-size: 0.98rem;
-  font-weight: 600;
+  font-size: 0.96rem;
+  font-weight: 500;
   color: var(--text-primary);
-  margin-bottom: 8px;
-  line-height: 1.4;
-  text-wrap: balance;
 }
 
-.about__cert-points {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.about__cert-issuer {
+  font-size: 0.86rem;
+  color: var(--accent-blue-soft);
+  flex-shrink: 0;
 }
 
-.about__cert-point {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
+/* Responsive Tablet & Mobile */
 @media (max-width: 768px) {
+  .about__header {
+    margin-bottom: 40px;
+  }
+
   .about__profile {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 28px;
   }
 
-  .about__photo-frame {
-    width: 185px;
+  .about__photo-wrap {
+    order: -1;
   }
 
-  .about__details-grid,
-  .about__cert-grid {
+  .about__photo-circle {
+    width: 200px;
+    height: 200px;
+  }
+
+  .about__exp-meta {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .about__edu-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 600px) {
   .about__sections {
-    gap: 40px;
+    gap: 44px;
   }
 
-  .about__name {
-    font-size: 1.35rem;
+  .about__exp-card,
+  .about__edu-card {
+    padding: 20px 18px;
+  }
+
+  .about__info-row,
+  .about__cert-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .about__info-value {
+    text-align: left;
   }
 }

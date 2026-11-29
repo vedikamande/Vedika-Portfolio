@@ -8,8 +8,12 @@ function Skills() {
   return (
     <SectionWrapper id="skills" title={skillsData.heading} subtitle={skillsData.subtitle}>
       <div className="skills__groups">
-        {skillsData.categories.map((category) => (
-          <section key={category.title} className="skills__group">
+        {skillsData.categories.map((category, index) => (
+          <section
+            key={category.title}
+            className="skills__group"
+            style={{ animationDelay: `${index * 0.05}s` }}
+          >
             <h3 className="skills__category">{category.title}</h3>
 
             <ul className="skills__list">

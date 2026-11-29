@@ -37,6 +37,11 @@
   align-items: center;
   justify-content: center;
   color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.contact__row:hover .contact__icon {
+  color: var(--accent-blue-soft);
 }
 
 .contact__icon svg {
@@ -50,16 +55,19 @@
 }
 
 .contact__link {
+  display: inline-block;
   font-size: 0.96rem;
   color: var(--text-primary);
   border-bottom: 1px solid var(--accent-border);
   padding-bottom: 2px;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .contact__link:hover {
   color: var(--accent-blue-soft);
   border-bottom-color: var(--accent-blue);
+  transform: translateX(2px);
 }
 
 .contact__placeholder {

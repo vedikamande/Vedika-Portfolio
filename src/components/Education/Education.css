@@ -9,6 +9,7 @@
 
 .education__item {
   position: relative;
+  animation: fadeIn 0.4s ease both;
 }
 
 .education__item::before {

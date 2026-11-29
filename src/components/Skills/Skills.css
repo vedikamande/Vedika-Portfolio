@@ -10,6 +10,7 @@
   gap: 16px 28px;
   padding: 22px 0;
   border-bottom: 1px solid var(--border-color);
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .skills__group:last-child {
@@ -34,11 +35,12 @@
   gap: 8px;
   padding: 4px 0;
   color: var(--text-secondary);
-  transition: color var(--transition-fast);
+  transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
 .skills__item:hover {
   color: var(--text-primary);
+  transform: translateY(-1px);
 }
 
 .skills__icon {
@@ -48,6 +50,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: transform var(--transition-fast);
+}
+
+.skills__item:hover .skills__icon {
+  transform: scale(1.08);
 }
 
 .skills__icon svg {

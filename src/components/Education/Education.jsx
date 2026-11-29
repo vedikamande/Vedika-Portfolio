@@ -7,8 +7,12 @@ function Education() {
   return (
     <SectionWrapper id="education" title={educationData.heading} subtitle={educationData.subtitle}>
       <div className="education__timeline">
-        {educationData.items.map((item) => (
-          <article key={item.id} className="education__item">
+        {educationData.items.map((item, index) => (
+          <article
+            key={item.id}
+            className="education__item"
+            style={{ animationDelay: `${index * 0.09}s` }}
+          >
             <div className="education__top">
               <h3 className="education__degree">{item.degree}</h3>
               <span className="education__duration">{item.duration}</span>

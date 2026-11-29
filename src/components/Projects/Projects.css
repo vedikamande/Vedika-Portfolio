@@ -9,11 +9,13 @@
   flex-direction: column;
   padding-top: 22px;
   border-top: 1px solid var(--border-color);
-  transition: border-color var(--transition-fast);
+  animation: slideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: border-color 0.22s ease, transform 0.22s ease;
 }
 
 .projects__item:hover {
   border-top-color: var(--accent-blue);
+  transform: translateY(-2px);
 }
 
 .projects__name {
@@ -21,6 +23,11 @@
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 4px;
+  transition: color 0.22s ease;
+}
+
+.projects__item:hover .projects__name {
+  color: var(--accent-blue-soft);
 }
 
 .projects__title {
