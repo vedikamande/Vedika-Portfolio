@@ -1,7 +1,6 @@
 @import './styles/variables.css';
 @import './styles/animations.css';
 
-/* Reset default browser spacing */
 *,
 *::before,
 *::after {
@@ -39,7 +38,6 @@ ul {
   list-style: none;
 }
 
-/* Reusable centered page container */
 .container {
   width: 100%;
   max-width: var(--container-width);
@@ -48,20 +46,16 @@ ul {
 }
 
 .container--wide {
-  max-width: 1040px;
+  max-width: 920px;
 }
 
-/* Balanced centered layout for each standalone page */
+/* Balanced layout for standalone inner pages */
 .section {
-  min-height: calc(100vh - 80px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 64px 0;
-  text-align: center;
+  padding: 64px 0 72px;
+  text-align: left;
 }
 
-/* Shared rounded outline button with smooth invert + slight scale hover */
+/* Clean rounded outline button */
 .outline-btn {
   display: inline-flex;
   align-items: center;
@@ -72,59 +66,40 @@ ul {
   border-radius: var(--radius-pill);
   background-color: transparent;
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 500;
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast),
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    border-color var(--transition-fast);
 }
 
 .outline-btn:hover {
   background-color: var(--bg-hover);
   color: var(--bg-primary);
-  transform: scale(1.04);
-}
-
-.outline-btn:active {
-  transform: scale(0.98);
 }
 
 .outline-btn:focus-visible {
-  outline: 2px solid var(--text-primary);
+  outline: 2px solid var(--accent-blue);
   outline-offset: 3px;
 }
 
 .outline-btn--sm {
-  padding: 8px 18px;
-  font-size: 0.88rem;
+  padding: 7px 16px;
+  font-size: 0.86rem;
 }
 
-.outline-btn--disabled {
-  border-color: var(--border-color);
-  color: var(--text-muted);
-  cursor: not-allowed;
-}
-
-.outline-btn--disabled:hover {
-  background-color: transparent;
-  color: var(--text-muted);
-  transform: none;
-}
-
-/* Tablet breakpoint */
 @media (max-width: 960px) {
   .section {
-    padding: 56px 0;
+    padding: 52px 0 60px;
   }
 }
 
-/* Mobile breakpoint */
 @media (max-width: 600px) {
   .container {
     padding: 0 20px;
   }
 
   .section {
-    padding: 48px 0;
+    padding: 40px 0 48px;
   }
 }

@@ -1,5 +1,5 @@
 .home {
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - 76px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14,7 +14,7 @@
 }
 
 .home__greeting {
-  font-size: 1.125rem;
+  font-size: 1.1rem;
   font-weight: 400;
   color: var(--text-secondary);
   margin-bottom: 8px;
@@ -27,21 +27,18 @@
   line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--text-primary);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   text-wrap: balance;
-  animation: fadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .home__role {
-  font-size: 1.125rem;
+  font-size: 1.1rem;
   font-weight: 400;
   color: #d4d4d4;
   margin-bottom: 32px;
   text-wrap: pretty;
-  animation: slideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
-/* Centered navigation rows */
 .home__nav {
   display: flex;
   flex-direction: column;
@@ -55,17 +52,6 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-}
-
-/* Subtle diagonal shift on Resume external-tab icon hover */
-.home__resume-icon {
-  width: 15px;
-  height: 15px;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.home__resume-btn:hover .home__resume-icon {
-  transform: translate(2px, -2px);
 }
 
 .home__socials {

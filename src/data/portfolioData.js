@@ -12,7 +12,7 @@ export const portfolioInfo = {
   // Replace or add your actual GitHub and LinkedIn profile links
   socialLinks: {
     github: 'https://github.com/vedikamande',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/vedikamande14',
   },
 };
 

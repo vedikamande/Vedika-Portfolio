@@ -3,22 +3,13 @@ import { skillsData } from '../../data/portfolioData';
 import { skillIcons } from './skillIcons';
 import './Skills.css';
 
-// Dedicated Skills page at /skills for a beginner-level Full Stack Developer portfolio
+// Dedicated Skills page at /skills
 function Skills() {
   return (
-    <SectionWrapper
-      id="skills"
-      title={skillsData.heading}
-      subtitle={skillsData.subtitle}
-      wide
-    >
+    <SectionWrapper id="skills" title={skillsData.heading} subtitle={skillsData.subtitle}>
       <div className="skills__groups">
-        {skillsData.categories.map((category, index) => (
-          <section
-            key={category.title}
-            className="skills__group"
-            style={{ animationDelay: `${index * 0.06}s` }}
-          >
+        {skillsData.categories.map((category) => (
+          <section key={category.title} className="skills__group">
             <h3 className="skills__category">{category.title}</h3>
 
             <ul className="skills__list">
@@ -26,12 +17,9 @@ function Skills() {
                 const iconEntry = skillIcons[skill.id];
 
                 return (
-                  <li key={`${category.title}-${skill.name}`} className="skills__card">
+                  <li key={`${category.title}-${skill.name}`} className="skills__item">
                     {iconEntry && (
-                      <span
-                        className="skills__icon"
-                        style={{ color: iconEntry.color }}
-                      >
+                      <span className="skills__icon" style={{ color: iconEntry.color }}>
                         {iconEntry.svg}
                       </span>
                     )}

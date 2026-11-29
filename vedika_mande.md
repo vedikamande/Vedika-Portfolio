@@ -1,17 +1,11 @@
 # Vedika Mande — Portfolio Technical Documentation
 
-## Overview of Changes (Multi-Page React Router Portfolio)
+## Overview of Changes (Editorial Minimalist Polish)
 
-Converted **Vedika Mande's** minimalist black-and-white portfolio from a single-page anchor-scrolling site into a **multi-page React application** using `react-router-dom` (`^7.18.7`):
-- Configured dedicated URL routes in `src/App.jsx` wrapped by `BrowserRouter` in `src/main.jsx`.
-- Renamed the uploaded resume file (`public/Vedika_Resume.pdf`) to `public/resume.pdf` without modifying its contents, and created a dedicated `Resume` page (`/resume`, heading `"My Resume"`) with **View Resume** (`target="_blank" rel="noopener noreferrer"` opening `/resume.pdf` in a new tab) and **Download Resume** (`download="Vedika_Mande_Resume.pdf"`). Updated `Home` and `Navbar` Resume buttons to route to `/resume`.
-- Updated `SectionWrapper` so every inner page fades in smoothly (`.page-enter`) and includes a `<Link to="/">Home</Link>` return button.
-- Redesigned `About` (`/about`) with four aligned sections on one route: a two-column Profile card (left rounded rectangular photograph frame at `/images/profile.jpg` matching its original `1135:1280` proportions with `object-fit: cover` and fallback, right intro + role + education), a 2-column Personal Details grid (`Full Name`, `Location`, `Degree`, `University`, `Graduation`, `Career Interest`), the Education vertical timeline (`MCA`, `BCS`, `HSC`, `SSC`), and the 4-card Certifications grid. On mobile (`<= 768px`), the photograph displays above the introduction.
-- Updated `Skills` (`/skills`, heading `"My Technical Skills"`) for an MCA student / fresher profile across 7 categories (`Frontend Development`, `Backend Development`, `Programming Languages`, `Database`, `Cloud Computing`, `Development Tools`, `Other Skills`), pairing each skill card with a brand-colored inline SVG logo from `src/components/Skills/skillIcons.jsx` and subtle hover animations (without percentage bars or fake proficiency ratings).
-- Updated `Education` (`/education`, heading `"My Education"`) to a clean vertical timeline displaying all four qualifications in reverse chronological order (MCA, BCS, HSC Science PCMB, SSC) with highlighted degree names and scores (`CGPA: 9.2`, `CGPA: 8.13`, `Percentage: 76.33%`, `Percentage: 88.20%`), backed by a shared `educationRecords` array in `portfolioData.js` also used by `/about`.
-- Updated `Experience` (`/experience`, heading `"My Experience"`) to a vertical timeline displaying project-based academic experience (`Placement Consultancy Website`, `January 2025 – April 2025`, `Website Development Team Member`, `Platform: Wix`, `Academic / Team Project`, description, and 4 key responsibilities & achievements) without inventing employment history.
-- Updated `Contact` (`/contact`, heading `"Let's Connect"`) with three minimalist sections with inline icons: clickable `mailto:vedikamande14@gmail.com` Email, confirmed `GitHub` (`https://github.com/vedikamande` opening in a new tab with `noopener noreferrer`), and `LinkedIn` placeholder (until the real LinkedIn URL is added). Updated `SocialLinks.jsx` to only render links that have non-empty URLs.
-- Simplified `Projects` (`/projects`) to a minimalist two-column desktop grid (`1fr` on mobile `<= 768px`) displaying only Project Name/Title, Description, and Technologies Used (small blue-accented rounded tags) for **LifeSync**, **TaskFlow** (`React.js`, `Python`, `Flask`, `SQLite`, `REST API`), and **ExpenseEase**, with Visit/Live Demo buttons and preview boxes removed.
+Refined the entire multi-page React portfolio (`vedika-portfolio`) so every page looks calm, intentional, and authentically human-crafted while preserving all personal data, photograph (`/images/profile.jpg`), resume PDF (`/resume.pdf`), and multi-page routes:
+- **Removed unnecessary boxes, pill wrappers, and decorative clutter**: Replaced card containers and uppercase pill badges across `About`, `Skills`, `Education`, `Projects`, `Experience`, `Resume`, and `Contact` with open black (`#000000`) typography, quiet `1px` hairlines (`rgba(255, 255, 255, 0.14)`), subtle blue accents (`#60a5fa`, `#93c5fd`), and `tabular-nums` alignment.
+- **Minimal Motion**: Kept a single calm `fadeIn` transition on `.page-enter` (`0.3s ease`) and immediate color/border hover transitions (`0.18s ease`), removing per-item `slideUp` choreography and hover `translateY` lifts.
+- **Consistent Inner-Page Navigation**: Left-aligned inner pages inside a centered `780px` reading column (`920px` for `Projects`) with a top `Home` return button in `SectionWrapper`, while keeping the Homepage (`/`) centered.
 
 ---
 
@@ -35,17 +29,16 @@ flowchart TD
   Routes -->|"*"| Redirect["Navigate to /"]
 
   Home --> SocialLinks["SocialLinks (common)"]
-  Contact --> SocialLinks
-
   About --> SectionWrapper["SectionWrapper (common)"]
   Skills --> SectionWrapper
   Education --> SectionWrapper
   Projects --> SectionWrapper
   Experience --> SectionWrapper
+  Resume --> SectionWrapper
   Contact --> SectionWrapper
 
   SectionWrapper --> SectionHeading["SectionHeading (common)"]
-  SectionWrapper --> HomeLink["Link to=/ (Home Button)"]
+  SectionWrapper --> HomeLink["Top Link to=/ (Home Button)"]
 ```
 
 ---
@@ -54,22 +47,21 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  Home["Home Page (/)"] -->|"Click <Link to=...>"| InnerPage["Dedicated Page (/projects, /about, /skills, /education, /experience, /contact)"]
-  Home -->|"Click Resume"| ResumeTab["Open /resume.pdf in new tab"]
-  Home -->|"Click GitHub / LinkedIn"| External["Open External Profile"]
-  InnerPage -->|"Click Home (<Link to=/>)"| Home
+  Home["Home Page (/)"] -->|"Click Route Button"| InnerPage["Dedicated Page (/projects, /about, /skills, /education, /experience, /contact, /resume)"]
+  ResumePage["Resume Page (/resume)"] -->|"View Resume"| ResumeTab["Open /resume.pdf in new tab"]
+  ResumePage -->|"Download Resume"| ResumeDownload["Download Vedika_Mande_Resume.pdf"]
+  InnerPage -->|"Click Top Home Button"| Home
 ```
 
 1. **Global Styles (`src/index.css`, `src/styles/variables.css`, `src/styles/animations.css`)**:
-   - Pure black `#000000` background, `#ffffff` primary text, `#a3a3a3` secondary text, `#737373` muted text, and `rgba(255, 255, 255, 0.2)` hairlines.
-   - `.section` centers each standalone page vertically (`min-height: calc(100vh - 80px)`).
-   - `.outline-btn` provides rounded pill outline buttons (`border-radius: 999px`) with invert + `scale(1.04)` hover feedback.
-   - `.page-enter` runs `@keyframes fadeIn`, while `Home.css` uses `fadeIn` on the main heading and `slideUp` on the introduction, respecting `prefers-reduced-motion: reduce`.
+   - Pure `#000000` background, `#ffffff` primary text, `#a3a3a3` secondary text, `#737373` muted text, `#60a5fa`/`#93c5fd` subtle blue accents, and `rgba(255, 255, 255, 0.14)` hairlines.
+   - `.outline-btn` provides clean rounded pill buttons with smooth invert hover feedback and keyboard `:focus-visible` outlines.
+   - `.page-enter` runs `@keyframes fadeIn` (`0.3s ease`), respecting `prefers-reduced-motion: reduce`.
 
 2. **Reusable Components (`src/components/common/`)**:
-   - `SectionHeading`: Centered white heading and optional muted subtitle.
-   - `SectionWrapper`: Wraps inner pages with `.section.page-enter`, `.container`, `SectionHeading`, and `<Link to="/">Home</Link>`.
-   - `SocialLinks`: Reusable clickable monochrome `GitHub` and `LinkedIn` links.
+   - `SectionHeading`: Left-aligned heading and optional muted subtitle with bottom hairline divider.
+   - `SectionWrapper`: Wraps inner pages with `.section.page-enter`, `.container`, top `<Link to="/">Home</Link>`, and `SectionHeading`.
+   - `SocialLinks`: Reusable clickable monochrome `GitHub` and `LinkedIn` links (used on `Home`).
 
 ---
 
@@ -79,14 +71,14 @@ Static frontend configuration (no backend, database, or AI features):
 
 | Export | Type | Fields | Purpose |
 | :--- | :--- | :--- | :--- |
-| `portfolioInfo` | `Object` | `name`, `greeting`, `headline`, `role`, `location`, `resumeUrl`, `socialLinks: { github, linkedin }` | Hero text, location, resume path, and social profile URLs |
+| `portfolioInfo` | `Object` | `name`, `greeting`, `headline`, `role`, `location`, `resumeUrl`, `socialLinks: { github, linkedin }` | Hero text, location, resume path, and GitHub/LinkedIn URLs (`vedikamande` & `vedikamande14`) |
 | `homeButtonRows` | `Array<Array<Object>>` | `id: string`, `label: string`, `to: string` | Two grouped rows of Homepage route links |
 | `homeButtons` | `Array<Object>` | `id: string`, `label: string`, `to: string` | Flattened route link list (used by `Navbar`) |
 | `aboutData` | `Object` | `heading`, `subtitle`, `photoUrl`, `profile`, `personalDetailsHeading`, `details`, `educationHeading`, `educationTimeline`, `certificationsHeading`, `certifications` | Two-column `/about` profile, 6 personal details, 4-entry Education timeline, and 4 Certifications |
-| `skillsData` | `Object` | `heading`, `subtitle`, `categories: Array<{ title, items: Array<{ id, name }> }>` | 7 beginner-level skill categories with icon identifiers |
+| `skillsData` | `Object` | `heading`, `subtitle`, `categories: Array<{ title, items: Array<{ id, name }> }>` | 7 beginner-level skill categories with inline brand icons |
 | `educationRecords` | `Array<Object>` | `id, degree, institution, stream, duration, status, score` | Single source of truth for MCA, BCS, HSC (PCMB), and SSC records |
 | `educationData` | `Object` | `heading`, `subtitle`, `items` | Uses `educationRecords` for `/education` vertical timeline |
-| `projectsData` | `Object` | `heading`, `subtitle`, `items: Array<{ id, name, title, description, tech }>` | LifeSync, TaskFlow, and ExpenseEase cards (name, description, technologies) |
+| `projectsData` | `Object` | `heading`, `subtitle`, `items: Array<{ id, name, title, description, tech }>` | LifeSync, TaskFlow, and ExpenseEase entries |
 | `experienceData` | `Object` | `heading`, `subtitle`, `items: Array<{ id, project, duration, role, platform, experienceType, description, responsibilities }>` | Academic / team project experience (`Placement Consultancy Website`, Jan–Apr 2025) |
 | `resumeData` | `Object` | `heading`, `subtitle`, `fileUrl`, `downloadName` | `/resume` page copy, `/resume.pdf` path, and `Vedika_Mande_Resume.pdf` download name |
 | `contactData` | `Object` | `heading`, `message`, `email` | `"Let's Connect"` copy and `vedikamande14@gmail.com` |
@@ -95,12 +87,11 @@ Static frontend configuration (no backend, database, or AI features):
 
 | Component | Prop | Type | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `SectionHeading` | `title` | `string` | Yes | Centered section heading |
+| `SectionHeading` | `title` | `string` | Yes | Left-aligned section heading |
 | `SectionHeading` | `subtitle` | `string` | No | Optional muted subtitle |
 | `SectionWrapper` | `id` | `string` | Yes | Section DOM ID |
-| `SectionWrapper` | `eyebrow` | `string` | No | Optional uppercase rounded showcase pill label |
 | `SectionWrapper` | `title` | `string` | Yes | Passed to `SectionHeading` |
 | `SectionWrapper` | `subtitle` | `string` | No | Passed to `SectionHeading` |
-| `SectionWrapper` | `wide` | `boolean` | No | Expands container to `1040px` when `true` (default `false`) |
-| `SectionWrapper` | `showHomeButton` | `boolean` | No | Renders `<Link to="/">Home</Link>` (default `true`) |
+| `SectionWrapper` | `wide` | `boolean` | No | Expands container to `920px` when `true` (default `false`) |
+| `SectionWrapper` | `showHomeButton` | `boolean` | No | Renders top `<Link to="/">Home</Link>` (default `true`) |
 | `SectionWrapper` | `children` | `ReactNode` | Yes | Page body content |

@@ -2,10 +2,10 @@ import SectionWrapper from '../common/SectionWrapper';
 import { contactData, portfolioInfo } from '../../data/portfolioData';
 import './Contact.css';
 
-// Clean monochrome inline SVG icons for Email, GitHub, and LinkedIn
+// Simple 16px monochrome inline SVG icons aligned cleanly with each contact label
 const contactIcons = {
   email: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <path d="M3 7l9 6 9-6" />
     </svg>
@@ -31,18 +31,16 @@ function Contact() {
     {
       id: 'email',
       label: 'Email',
-      value: email || 'Add your email address in src/data/portfolioData.js',
+      value: email || 'Add your email in src/data/portfolioData.js',
       href: email ? `mailto:${email}` : '',
       external: false,
-      actionText: 'Send Email',
     },
     {
       id: 'github',
       label: 'GitHub',
-      value: github || 'Add your GitHub URL in src/data/portfolioData.js',
+      value: github,
       href: github,
       external: true,
-      actionText: 'Open GitHub',
     },
     {
       id: 'linkedin',
@@ -50,56 +48,37 @@ function Contact() {
       value: linkedin || 'Add your LinkedIn profile URL in src/data/portfolioData.js',
       href: linkedin,
       external: true,
-      actionText: 'Open LinkedIn',
     },
   ];
 
   return (
     <SectionWrapper id="contact" title={contactData.heading}>
-      <div className="contact__content">
-        <p className="contact__message">{contactData.message}</p>
+      <p className="contact__message">{contactData.message}</p>
 
-        <div className="contact__options">
-          {contactItems.map((item, index) =>
-            item.href ? (
-              <a
-                key={item.id}
-                href={item.href}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noopener noreferrer' : undefined}
-                className="contact__card"
-                style={{ animationDelay: `${index * 0.08}s` }}
-              >
-                <div className="contact__card-main">
-                  <span className="contact__card-icon">{contactIcons[item.id]}</span>
-                  <div className="contact__card-info">
-                    <span className="contact__card-label">{item.label}</span>
-                    <span className="contact__card-value">{item.value}</span>
-                  </div>
-                </div>
-                <span className="outline-btn outline-btn--sm contact__card-action">
-                  {item.actionText}
-                </span>
-              </a>
-            ) : (
-              <div
-                key={item.id}
-                className="contact__card contact__card--placeholder"
-                style={{ animationDelay: `${index * 0.08}s` }}
-              >
-                <div className="contact__card-main">
-                  <span className="contact__card-icon">{contactIcons[item.id]}</span>
-                  <div className="contact__card-info">
-                    <span className="contact__card-label">{item.label}</span>
-                    <span className="contact__card-placeholder">{item.value}</span>
-                  </div>
-                </div>
-                <span className="contact__card-status">Placeholder</span>
-              </div>
-            )
-          )}
-        </div>
-      </div>
+      <dl className="contact__list">
+        {contactItems.map((item) => (
+          <div key={item.id} className="contact__row">
+            <dt className="contact__label">
+              <span className="contact__icon">{contactIcons[item.id]}</span>
+              <span>{item.label}</span>
+            </dt>
+            <dd className="contact__value">
+              {item.href ? (
+                <a
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  className="contact__link"
+                >
+                  {item.value}
+                </a>
+              ) : (
+                <span className="contact__placeholder">{item.value}</span>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </SectionWrapper>
   );
 }

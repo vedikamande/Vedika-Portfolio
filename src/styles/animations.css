@@ -1,4 +1,4 @@
-/* Simple CSS animations for the minimalist multi-page portfolio */
+/* Minimal, calm page entrance animation */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -8,22 +8,11 @@
   }
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .page-enter {
-  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeIn 0.3s ease both;
 }
 
-/* Respect user accessibility settings while keeping color hover feedback */
+/* Respect user reduced-motion accessibility settings */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

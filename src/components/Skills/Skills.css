@@ -1,106 +1,68 @@
 .skills__groups {
   display: flex;
   flex-direction: column;
-  gap: 36px;
-  max-width: 860px;
-  margin: 0 auto;
 }
 
 .skills__group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding-bottom: 32px;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  align-items: baseline;
+  gap: 16px 28px;
+  padding: 22px 0;
   border-bottom: 1px solid var(--border-color);
-  animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .skills__group:last-child {
   border-bottom: none;
-  padding-bottom: 0;
 }
 
-/* Clear category heading with subtle blue accent */
 .skills__category {
-  font-size: 0.85rem;
+  font-size: 0.96rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #93c5fd;
-  padding: 5px 14px;
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  border-radius: var(--radius-pill);
-  background-color: rgba(59, 130, 246, 0.08);
+  color: var(--text-primary);
 }
 
-/* Clean responsive flex-grid of minimal rounded skill cards */
 .skills__list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
+  gap: 10px 18px;
 }
 
-.skills__card {
+.skills__item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  background-color: var(--bg-primary);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 12px;
-  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.25s ease;
+  gap: 8px;
+  padding: 4px 0;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
 }
 
-.skills__card:hover {
-  border-color: rgba(59, 130, 246, 0.6);
-  background-color: #080a0f;
-  transform: translateY(-3px);
+.skills__item:hover {
+  color: var(--text-primary);
 }
 
 .skills__icon {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .skills__icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-.skills__card:hover .skills__icon {
-  transform: scale(1.1);
+  width: 17px;
+  height: 17px;
 }
 
 .skills__name {
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--text-primary);
+  font-size: 0.95rem;
 }
 
-/* Mobile adjustments */
-@media (max-width: 600px) {
-  .skills__groups {
-    gap: 28px;
-  }
-
+@media (max-width: 700px) {
   .skills__group {
-    padding-bottom: 24px;
-  }
-
-  .skills__card {
-    padding: 9px 14px;
-  }
-
-  .skills__name {
-    font-size: 0.88rem;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 0;
   }
 }

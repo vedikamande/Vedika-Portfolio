@@ -2,7 +2,7 @@ import SectionWrapper from '../common/SectionWrapper';
 import { projectsData } from '../../data/portfolioData';
 import './Projects.css';
 
-// Clean Projects page at /projects showing name, description, and technologies used
+// Clean Projects page at /projects
 function Projects() {
   return (
     <SectionWrapper
@@ -12,17 +12,10 @@ function Projects() {
       wide
     >
       <div className="projects__grid">
-        {projectsData.items.map((project, index) => (
-          <article
-            key={project.id}
-            className="projects__card"
-            style={{ animationDelay: `${index * 0.08}s` }}
-          >
-            <div className="projects__header">
-              <h3 className="projects__name">{project.name}</h3>
-              <p className="projects__title">{project.title}</p>
-            </div>
-
+        {projectsData.items.map((project) => (
+          <article key={project.id} className="projects__item">
+            <h3 className="projects__name">{project.name}</h3>
+            <p className="projects__title">{project.title}</p>
             <p className="projects__description">{project.description}</p>
 
             <ul className="projects__tech" aria-label="Technologies used">
