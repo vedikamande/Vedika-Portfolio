@@ -7,6 +7,7 @@ import Education from './components/Education/Education';
 import Projects from './components/Projects/Projects';
 import Experience from './components/Experience/Experience';
 import Contact from './components/Contact/Contact';
+import Resume from './components/Resume/Resume';
 import { portfolioInfo } from './data/portfolioData';
 import './App.css';
 
@@ -37,6 +38,7 @@ function App() {
           <Route path="/education" element={<Education />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/resume" element={<Resume />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

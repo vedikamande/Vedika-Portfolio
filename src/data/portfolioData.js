@@ -32,57 +32,74 @@ export const homeButtonRows = [
 // Flat list kept for Navbar compatibility
 export const homeButtons = homeButtonRows.flat();
 
+export const educationRecords = [
+  {
+    id: 'mca',
+    degree: 'Master of Computer Applications (MCA)',
+    institution: 'Vishwakarma University',
+    stream: '',
+    duration: 'August 2025 – May 2027 (Pursuing)',
+    status: 'Pursuing',
+    score: 'CGPA: 9.2',
+  },
+  {
+    id: 'bcs',
+    degree: 'Bachelor of Computer Science (BCS)',
+    institution: 'MGM University',
+    stream: '',
+    duration: 'September 2022 – May 2025',
+    status: 'Completed',
+    score: 'CGPA: 8.13',
+  },
+  {
+    id: 'hsc',
+    degree: 'Higher Secondary Certificate (HSC) – 12th',
+    institution: 'Deogiri College',
+    stream: 'Science (PCMB)',
+    duration: 'March 2022',
+    status: '',
+    score: 'Percentage: 76.33%',
+  },
+  {
+    id: 'ssc',
+    degree: 'Secondary School Certificate (SSC) – 10th',
+    institution: 'S.B. High School',
+    stream: '',
+    duration: 'March 2020',
+    status: '',
+    score: 'Percentage: 88.20%',
+  },
+];
+
 export const aboutData = {
   heading: 'About Me',
   subtitle: 'Aspiring Full Stack Developer • Pune, Maharashtra, India',
-  sectionLabel: 'About Me',
-  description:
-    'I am an MCA student and aspiring Full Stack Developer interested in building practical and user-friendly web applications. I enjoy learning new technologies, solving problems, and developing projects that improve my technical skills. I am interested in frontend development, backend development, databases, and cloud technologies.',
+  // Personal photograph path served from public/images/profile.jpg
+  photoUrl: '/images/profile.jpg',
+  profile: {
+    name: 'Vedika Mande',
+    role: 'Aspiring Full Stack Developer',
+    location: 'Pune, Maharashtra, India',
+    education: 'MCA Student at Vishwakarma University',
+    introduction:
+      'I am an MCA student and aspiring Full Stack Developer passionate about building practical and user-friendly web applications. I enjoy learning new technologies, solving problems, and improving my programming skills through hands-on projects. I am interested in frontend development, backend development, database management, and cloud computing.',
+  },
+  personalDetailsHeading: 'Personal Details',
   details: [
-    { label: 'Name', value: 'Vedika Mande' },
-    { label: 'Role', value: 'Aspiring Full Stack Developer' },
+    { label: 'Full Name', value: 'Vedika Mande' },
     { label: 'Location', value: 'Pune, Maharashtra, India' },
+    { label: 'Degree', value: 'Master of Computer Applications' },
+    { label: 'University', value: 'Vishwakarma University' },
+    { label: 'Graduation', value: '2027 (Expected)' },
+    { label: 'Career Interest', value: 'Full Stack Development' },
   ],
   educationHeading: 'Education',
-  educationTimeline: [
-    {
-      id: 'mca',
-      degree: 'MCA – Master of Computer Applications',
-      institution: 'Vishwakarma University',
-      duration: 'August 2025 – May 2027',
-      status: 'Currently Pursuing',
-      score: 'CGPA: 9.2',
-    },
-    {
-      id: 'bcs',
-      degree: 'BCS – Bachelor of Computer Science',
-      institution: 'MGM University',
-      duration: 'September 2022 – May 2025',
-      status: 'Completed',
-      score: 'CGPA: 8.13',
-    },
-    {
-      id: 'hsc',
-      degree: 'HSC – Science (PCMB)',
-      institution: 'Deogiri College',
-      duration: 'March 2022',
-      status: '',
-      score: '76.33%',
-    },
-    {
-      id: 'ssc',
-      degree: 'SSC',
-      institution: 'S.B. High School',
-      duration: 'March 2020',
-      status: '',
-      score: '88.20%',
-    },
-  ],
+  educationTimeline: educationRecords,
   certificationsHeading: 'Certifications',
   certifications: [
     {
       id: 'klic-java',
-      title: 'KLiC Java Programming Certification – MKCL',
+      title: 'KLiC Java Programming – MKCL',
       points: [
         'Completed 120-hour Core Java certification.',
         'Covered Java fundamentals, OOP concepts, SQL, and IDE tools.',
@@ -115,48 +132,68 @@ export const aboutData = {
 
 export const skillsData = {
   heading: 'My Technical Skills',
+  subtitle: 'Technologies and tools I learn and use as an MCA student and aspiring developer.',
   categories: [
     {
       title: 'Frontend Development',
-      items: ['HTML', 'CSS', 'JavaScript', 'React.js'],
+      items: [
+        { id: 'html5', name: 'HTML5' },
+        { id: 'css3', name: 'CSS3' },
+        { id: 'javascript', name: 'JavaScript' },
+        { id: 'react', name: 'React.js' },
+      ],
     },
     {
       title: 'Backend Development',
-      items: ['Python', 'Flask', 'REST APIs'],
+      items: [
+        { id: 'python', name: 'Python' },
+        { id: 'flask', name: 'Flask (Basics)' },
+        { id: 'rest-api', name: 'REST API Basics' },
+      ],
+    },
+    {
+      title: 'Programming Languages',
+      items: [
+        { id: 'python', name: 'Python' },
+        { id: 'java', name: 'Java' },
+        { id: 'javascript', name: 'JavaScript' },
+      ],
     },
     {
       title: 'Database',
-      items: ['SQLite', 'MySQL'],
+      items: [
+        { id: 'sqlite', name: 'SQLite' },
+        { id: 'mysql', name: 'MySQL' },
+        { id: 'sql', name: 'SQL' },
+      ],
     },
     {
-      title: 'Cloud & DevOps',
-      items: ['AWS', 'Docker', 'Git', 'GitHub'],
+      title: 'Cloud Computing',
+      items: [{ id: 'aws', name: 'AWS (Basics)' }],
     },
     {
       title: 'Development Tools',
-      items: ['Visual Studio Code', 'Antigravity'],
+      items: [
+        { id: 'git', name: 'Git' },
+        { id: 'github', name: 'GitHub' },
+        { id: 'vscode', name: 'Visual Studio Code' },
+        { id: 'postman', name: 'Postman' },
+      ],
+    },
+    {
+      title: 'Other Skills',
+      items: [
+        { id: 'responsive', name: 'Responsive Web Design' },
+        { id: 'json', name: 'JSON' },
+      ],
     },
   ],
 };
 
 export const educationData = {
   heading: 'My Education',
-  items: [
-    {
-      id: 'mca',
-      degree: 'Master of Computer Applications (MCA)',
-      university: 'Vishwakarma University',
-      duration: '2025–2027',
-      status: 'Currently Pursuing',
-    },
-    {
-      id: 'bcs',
-      degree: 'Bachelor of Computer Science (BCS)',
-      university: 'MGM University',
-      duration: '2022–2025',
-      status: 'Completed',
-    },
-  ],
+  subtitle: 'Academic qualifications in reverse chronological order.',
+  items: educationRecords,
 };
 
 export const projectsData = {
@@ -192,15 +229,32 @@ export const projectsData = {
 
 export const experienceData = {
   heading: 'My Experience',
+  subtitle: 'Academic and team-based project experience.',
   items: [
     {
-      id: 'infinity-tech-resources',
-      company: 'Infinity Tech Resources',
-      position: 'Internship',
+      id: 'placement-consultancy-website',
+      project: 'Placement Consultancy Website',
+      duration: 'January 2025 – April 2025',
+      role: 'Website Development Team Member',
+      platform: 'Wix',
+      experienceType: 'Academic / Team Project',
       description:
-        'During my internship, I gained practical exposure to working in a professional environment and improved my technical and problem-solving skills.',
+        'Collaborated with a team to design and develop a Placement Consultancy Website using Wix. The website aimed to connect students with recruiters and provide placement support services.',
+      responsibilities: [
+        'Participated in designing and developing a Placement Consultancy Website using Wix as part of a team project.',
+        'Prepared professional project documents and content plans using MS Word.',
+        'Created and presented the project pitch using MS PowerPoint, explaining the project goals, features, and expected outcomes.',
+        'Improved teamwork, documentation, communication, and presentation skills.',
+      ],
     },
   ],
+};
+
+export const resumeData = {
+  heading: 'My Resume',
+  subtitle: 'Explore my educational background, technical skills, projects, and certifications.',
+  fileUrl: '/resume.pdf',
+  downloadName: 'Vedika_Mande_Resume.pdf',
 };
 
 export const contactData = {

@@ -1,5 +1,5 @@
 .about__sections {
-  max-width: 880px;
+  max-width: 900px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -11,12 +11,16 @@
   animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.about__section--details {
+  animation-delay: 0.06s;
+}
+
 .about__section--education {
-  animation-delay: 0.08s;
+  animation-delay: 0.12s;
 }
 
 .about__section--certifications {
-  animation-delay: 0.14s;
+  animation-delay: 0.18s;
 }
 
 /* Small section heading with subtle blue accent */
@@ -34,48 +38,155 @@
   background-color: rgba(59, 130, 246, 0.08);
 }
 
-/* 1. About Me */
+/* 1. Two-Column Profile Section */
+.about__profile {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  align-items: center;
+  gap: 36px;
+  padding: 28px;
+  background-color: #080a0f;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  text-align: left;
+}
+
+.about__photo-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+/* Rounded rectangular frame matching the photo's original 1135x1280 proportions */
+.about__photo-frame {
+  width: 220px;
+  aspect-ratio: 1135 / 1280;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #0e121b;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about__photo-frame:hover {
+  border-color: #60a5fa;
+  transform: translateY(-3px);
+}
+
+.about__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about__photo-frame:hover .about__photo {
+  transform: scale(1.03);
+}
+
+.about__photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.about__photo-placeholder svg {
+  width: 48px;
+  height: 48px;
+  color: #60a5fa;
+}
+
+.about__photo-hint {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.about__profile-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.about__name {
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.about__role {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #93c5fd;
+  margin-bottom: 12px;
+}
+
+.about__profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
 .about__description {
-  max-width: 660px;
-  margin: 0 auto 28px;
   color: #d4d4d4;
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   line-height: 1.75;
   text-wrap: pretty;
 }
 
-.about__list {
-  max-width: 580px;
-  margin: 0 auto;
-  border-top: 1px solid var(--border-color);
-}
-
-.about__row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 12px 4px;
-  border-bottom: 1px solid var(--border-color);
+/* 2. Personal Details Grid */
+.about__details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
   text-align: left;
 }
 
+.about__detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  background-color: #080a0f;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about__detail-item:hover {
+  border-color: rgba(59, 130, 246, 0.6);
+  transform: translateY(-2px);
+}
+
 .about__label {
-  color: var(--text-secondary);
-  font-size: 0.92rem;
-  font-weight: 500;
+  color: #93c5fd;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .about__value {
   color: var(--text-primary);
-  font-size: 0.95rem;
-  text-align: right;
+  font-size: 0.96rem;
+  font-weight: 500;
 }
 
-/* 2. Education Vertical Timeline */
+/* 3. Education Vertical Timeline */
 .about__timeline {
   position: relative;
-  max-width: 680px;
+  max-width: 720px;
   margin: 0 auto;
   padding-left: 28px;
   border-left: 2px solid rgba(59, 130, 246, 0.35);
@@ -167,7 +278,7 @@
   color: #bfdbfe;
 }
 
-/* 3. Certifications Grid */
+/* 4. Certifications Grid */
 .about__cert-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -223,8 +334,20 @@
   background-color: #60a5fa;
 }
 
-/* Mobile responsive adjustments */
+/* Tablet & Mobile responsive layout */
 @media (max-width: 768px) {
+  .about__profile {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 24px;
+    padding: 24px 20px;
+  }
+
+  .about__profile-meta {
+    justify-content: center;
+  }
+
+  .about__details-grid,
   .about__cert-grid {
     grid-template-columns: 1fr;
   }
@@ -235,15 +358,12 @@
     gap: 44px;
   }
 
-  .about__row {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 4px;
+  .about__photo-frame {
+    width: 190px;
   }
 
-  .about__value {
-    text-align: center;
+  .about__name {
+    font-size: 1.45rem;
   }
 
   .about__timeline {

@@ -17,14 +17,9 @@ function Navbar() {
               {item.label}
             </Link>
           ))}
-          <a
-            href={portfolioInfo.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="outline-btn outline-btn--sm"
-          >
+          <Link to="/resume" className="outline-btn outline-btn--sm">
             Resume
-          </a>
+          </Link>
         </div>
       </div>
     </nav>

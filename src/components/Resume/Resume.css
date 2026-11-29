@@ -1,0 +1,114 @@
+.resume__card {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 36px 28px;
+  background-color: #080a0f;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.resume__card:hover {
+  border-color: rgba(59, 130, 246, 0.55);
+  transform: translateY(-3px);
+}
+
+.resume__icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  background-color: rgba(59, 130, 246, 0.08);
+  color: #93c5fd;
+  margin-bottom: 16px;
+}
+
+.resume__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.resume__filename {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.resume__note {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  max-width: 400px;
+  margin-bottom: 28px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.resume__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.resume__btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Primary filled white button with subtle blue hover accent */
+.resume__btn--primary {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+}
+
+.resume__btn--primary:hover {
+  background-color: #dbeafe;
+  border-color: #dbeafe;
+  transform: scale(1.04);
+}
+
+.resume__btn--primary:active {
+  transform: scale(0.98);
+}
+
+.resume__btn--primary:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .resume__card {
+    padding: 28px 20px;
+  }
+
+  .resume__actions {
+    flex-direction: column;
+  }
+
+  .resume__btn {
+    width: 100%;
+  }
+}

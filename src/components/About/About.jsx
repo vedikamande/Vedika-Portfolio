@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import SectionWrapper from '../common/SectionWrapper';
 import { aboutData } from '../../data/portfolioData';
 import './About.css';
 
-// Dedicated About page at /about containing About Me, Education timeline, and Certifications
+// Dedicated About page at /about: Profile (2-column), Personal Details, Education timeline, Certifications
 function About() {
+  const [photoMissing, setPhotoMissing] = useState(false);
+
   return (
     <SectionWrapper
       id="about"
@@ -12,17 +15,57 @@ function About() {
       wide
     >
       <div className="about__sections">
-        {/* 1. About Me */}
-        <section className="about__section" aria-labelledby="about-intro-heading">
-          <h3 id="about-intro-heading" className="about__section-heading">
-            {aboutData.sectionLabel}
+        {/* 1. Profile Section (2-column on desktop, stacked with photo on top on mobile) */}
+        <section className="about__section about__profile" aria-label="Profile overview">
+          <div className="about__photo-wrap">
+            <div className="about__photo-frame">
+              {!photoMissing ? (
+                <img
+                  src={aboutData.photoUrl}
+                  alt={aboutData.profile.name}
+                  className="about__photo"
+                  onError={() => setPhotoMissing(true)}
+                />
+              ) : (
+                <div className="about__photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+                  </svg>
+                  <span className="about__photo-hint">
+                    Add passport photo at <code>public/profile.jpg</code>
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="about__profile-info">
+            <h3 className="about__name">{aboutData.profile.name}</h3>
+            <p className="about__role">{aboutData.profile.role}</p>
+
+            <div className="about__profile-meta">
+              <span>{aboutData.profile.location}</span>
+              <span aria-hidden="true">&bull;</span>
+              <span>{aboutData.profile.education}</span>
+            </div>
+
+            <p className="about__description">{aboutData.profile.introduction}</p>
+          </div>
+        </section>
+
+        {/* 2. Personal Details */}
+        <section
+          className="about__section about__section--details"
+          aria-labelledby="about-details-heading"
+        >
+          <h3 id="about-details-heading" className="about__section-heading">
+            {aboutData.personalDetailsHeading}
           </h3>
 
-          <p className="about__description">{aboutData.description}</p>
-
-          <dl className="about__list">
+          <dl className="about__details-grid">
             {aboutData.details.map((item) => (
-              <div key={item.label} className="about__row">
+              <div key={item.label} className="about__detail-item">
                 <dt className="about__label">{item.label}</dt>
                 <dd className="about__value">{item.value}</dd>
               </div>
@@ -30,7 +73,7 @@ function About() {
           </dl>
         </section>
 
-        {/* 2. Education Vertical Timeline */}
+        {/* 3. Education Vertical Timeline */}
         <section
           className="about__section about__section--education"
           aria-labelledby="about-education-heading"
@@ -51,18 +94,13 @@ function About() {
                     <h4 className="about__timeline-degree">{item.degree}</h4>
                     <span className="about__timeline-duration">{item.duration}</span>
                   </div>
-                  <p className="about__timeline-school">{item.institution}</p>
+                  <p className="about__timeline-school">
+                    {item.institution}
+                    {item.stream ? ` · ${item.stream}` : ''}
+                  </p>
                   <div className="about__timeline-meta">
-                    {item.status && (
-                      <span
-                        className={`about__badge ${
-                          item.status === 'Currently Pursuing' ? 'about__badge--accent' : ''
-                        }`.trim()}
-                      >
-                        {item.status}
-                      </span>
-                    )}
-                    <span className="about__badge">{item.score}</span>
+                    <span className="about__badge about__badge--accent">{item.score}</span>
+                    {item.status && <span className="about__badge">{item.status}</span>}
                   </div>
                 </div>
               </article>
@@ -70,7 +108,7 @@ function About() {
           </div>
         </section>
 
-        {/* 3. Certifications */}
+        {/* 4. Certifications */}
         <section
           className="about__section about__section--certifications"
           aria-labelledby="about-certifications-heading"

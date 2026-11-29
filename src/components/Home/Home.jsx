@@ -24,30 +24,11 @@ function Home() {
             </div>
           ))}
 
-          {/* Opens actual PDF from public/resume.pdf in a new browser tab */}
+          {/* Navigates to the dedicated /resume page */}
           <div className="home__nav-row">
-            <a
-              href={portfolioInfo.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Resume PDF in a new tab"
-              className="outline-btn home__resume-btn"
-            >
+            <Link to="/resume" className="outline-btn home__resume-btn">
               <span>Resume</span>
-              <svg
-                className="home__resume-icon"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 11L11 5" />
-                <path d="M6 5h5v5" />
-              </svg>
-            </a>
+            </Link>
           </div>
         </nav>
 

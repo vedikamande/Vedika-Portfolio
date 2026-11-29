@@ -4,12 +4,12 @@
 
 Converted **Vedika Mande's** minimalist black-and-white portfolio from a single-page anchor-scrolling site into a **multi-page React application** using `react-router-dom` (`^7.18.7`):
 - Configured dedicated URL routes in `src/App.jsx` wrapped by `BrowserRouter` in `src/main.jsx`.
-- Preserved the centered `#000000` / `#ffffff` minimalist Homepage (`/`), replacing anchor links with React Router `<Link>` buttons and opening `/resume.pdf` in a new browser tab (`target="_blank" rel="noopener noreferrer"`, no `download` attribute).
+- Renamed the uploaded resume file (`public/Vedika_Resume.pdf`) to `public/resume.pdf` without modifying its contents, and created a dedicated `Resume` page (`/resume`, heading `"My Resume"`) with **View Resume** (`target="_blank" rel="noopener noreferrer"` opening `/resume.pdf` in a new tab) and **Download Resume** (`download="Vedika_Mande_Resume.pdf"`). Updated `Home` and `Navbar` Resume buttons to route to `/resume`.
 - Updated `SectionWrapper` so every inner page fades in smoothly (`.page-enter`) and includes a `<Link to="/">Home</Link>` return button.
-- Redesigned `About` (`/about`) to contain three sections on one dedicated route (`About Me` intro + details, `Education` vertical timeline covering MCA, BCS, HSC, and SSC with CGPAs/percentages, and `Certifications` 2-column grid for MKCL KLiC Java, HackerRank SQL, Infosys Springboard Python, and Great Learning OOP) using black/white minimalism with subtle blue (`#3b82f6` / `#60a5fa`) accents.
-- Updated `Skills` (`/skills`, heading `"My Technical Skills"`) with five hairline-separated categories (`Frontend Development`, `Backend Development`, `Database`, `Cloud & DevOps`, `Development Tools`) and subtle tag hover/entrance animations.
-- Updated `Education` (`/education`, heading `"My Education"`) with clean black-and-white cards for MCA (Vishwakarma University, `2025–2027`, `Currently Pursuing`) and BCS (MGM University, `2022–2025`, `Completed`) with subtle fade-in/slide-up and hover transitions.
-- Updated `Experience` (`/experience`, heading `"My Experience"`) with a clean black-and-white card for `Infinity Tech Resources` (`Internship`) and exact user-supplied description, without inventing dates, technologies, or achievements.
+- Redesigned `About` (`/about`) with four aligned sections on one route: a two-column Profile card (left rounded rectangular photograph frame at `/images/profile.jpg` matching its original `1135:1280` proportions with `object-fit: cover` and fallback, right intro + role + education), a 2-column Personal Details grid (`Full Name`, `Location`, `Degree`, `University`, `Graduation`, `Career Interest`), the Education vertical timeline (`MCA`, `BCS`, `HSC`, `SSC`), and the 4-card Certifications grid. On mobile (`<= 768px`), the photograph displays above the introduction.
+- Updated `Skills` (`/skills`, heading `"My Technical Skills"`) for an MCA student / fresher profile across 7 categories (`Frontend Development`, `Backend Development`, `Programming Languages`, `Database`, `Cloud Computing`, `Development Tools`, `Other Skills`), pairing each skill card with a brand-colored inline SVG logo from `src/components/Skills/skillIcons.jsx` and subtle hover animations (without percentage bars or fake proficiency ratings).
+- Updated `Education` (`/education`, heading `"My Education"`) to a clean vertical timeline displaying all four qualifications in reverse chronological order (MCA, BCS, HSC Science PCMB, SSC) with highlighted degree names and scores (`CGPA: 9.2`, `CGPA: 8.13`, `Percentage: 76.33%`, `Percentage: 88.20%`), backed by a shared `educationRecords` array in `portfolioData.js` also used by `/about`.
+- Updated `Experience` (`/experience`, heading `"My Experience"`) to a vertical timeline displaying project-based academic experience (`Placement Consultancy Website`, `January 2025 – April 2025`, `Website Development Team Member`, `Platform: Wix`, `Academic / Team Project`, description, and 4 key responsibilities & achievements) without inventing employment history.
 - Updated `Contact` (`/contact`, heading `"Let's Connect"`) with three minimalist sections with inline icons: clickable `mailto:vedikamande14@gmail.com` Email, confirmed `GitHub` (`https://github.com/vedikamande` opening in a new tab with `noopener noreferrer`), and `LinkedIn` placeholder (until the real LinkedIn URL is added). Updated `SocialLinks.jsx` to only render links that have non-empty URLs.
 - Simplified `Projects` (`/projects`) to a minimalist two-column desktop grid (`1fr` on mobile `<= 768px`) displaying only Project Name/Title, Description, and Technologies Used (small blue-accented rounded tags) for **LifeSync**, **TaskFlow** (`React.js`, `Python`, `Flask`, `SQLite`, `REST API`), and **ExpenseEase**, with Visit/Live Demo buttons and preview boxes removed.
 
@@ -31,6 +31,7 @@ flowchart TD
   Routes -->|"/education"| Education["Education"]
   Routes -->|"/experience"| Experience["Experience"]
   Routes -->|"/contact"| Contact["Contact"]
+  Routes -->|"/resume"| Resume["Resume"]
   Routes -->|"*"| Redirect["Navigate to /"]
 
   Home --> SocialLinks["SocialLinks (common)"]
@@ -81,11 +82,13 @@ Static frontend configuration (no backend, database, or AI features):
 | `portfolioInfo` | `Object` | `name`, `greeting`, `headline`, `role`, `location`, `resumeUrl`, `socialLinks: { github, linkedin }` | Hero text, location, resume path, and social profile URLs |
 | `homeButtonRows` | `Array<Array<Object>>` | `id: string`, `label: string`, `to: string` | Two grouped rows of Homepage route links |
 | `homeButtons` | `Array<Object>` | `id: string`, `label: string`, `to: string` | Flattened route link list (used by `Navbar`) |
-| `aboutData` | `Object` | `heading`, `subtitle`, `sectionLabel`, `description`, `details`, `educationHeading`, `educationTimeline`, `certificationsHeading`, `certifications` | Combined About Me intro, 4-entry Education timeline, and 4 Certifications on `/about` |
-| `skillsData` | `Object` | `heading`, `categories: Array<{ title, items: Array<string> }>` | Categorized technical skills without proficiency bars |
-| `educationData` | `Object` | `heading`, `items: Array<{ id, degree, university, duration, status }>` | Academic history (MCA and BCS) without invented marks or certificates |
+| `aboutData` | `Object` | `heading`, `subtitle`, `photoUrl`, `profile`, `personalDetailsHeading`, `details`, `educationHeading`, `educationTimeline`, `certificationsHeading`, `certifications` | Two-column `/about` profile, 6 personal details, 4-entry Education timeline, and 4 Certifications |
+| `skillsData` | `Object` | `heading`, `subtitle`, `categories: Array<{ title, items: Array<{ id, name }> }>` | 7 beginner-level skill categories with icon identifiers |
+| `educationRecords` | `Array<Object>` | `id, degree, institution, stream, duration, status, score` | Single source of truth for MCA, BCS, HSC (PCMB), and SSC records |
+| `educationData` | `Object` | `heading`, `subtitle`, `items` | Uses `educationRecords` for `/education` vertical timeline |
 | `projectsData` | `Object` | `heading`, `subtitle`, `items: Array<{ id, name, title, description, tech }>` | LifeSync, TaskFlow, and ExpenseEase cards (name, description, technologies) |
-| `experienceData` | `Object` | `heading`, `items: Array<{ id, company, position, description }>` | Infinity Tech Resources internship entry without invented dates or technologies |
+| `experienceData` | `Object` | `heading`, `subtitle`, `items: Array<{ id, project, duration, role, platform, experienceType, description, responsibilities }>` | Academic / team project experience (`Placement Consultancy Website`, Jan–Apr 2025) |
+| `resumeData` | `Object` | `heading`, `subtitle`, `fileUrl`, `downloadName` | `/resume` page copy, `/resume.pdf` path, and `Vedika_Mande_Resume.pdf` download name |
 | `contactData` | `Object` | `heading`, `message`, `email` | `"Let's Connect"` copy and `vedikamande14@gmail.com` |
 
 ### Component Props Contract
