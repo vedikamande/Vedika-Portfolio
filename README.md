@@ -1,60 +1,147 @@
-# Vedika Mande — Portfolio Website
+# Vedika Mande — Personal Portfolio Website
 
-Personal multi-page developer portfolio website built with **React** and **Vite**. Designed with a clean, minimal dark interface to showcase my background, technical skills, education, projects, experience, resume, and contact details.
+A clean, minimal, multi-page personal portfolio website built with **React** and **Vite**. Designed for a fresher and aspiring Full Stack Developer to present personal background, technical skills, academic qualifications, projects, experience, resume, and contact details clearly across desktop and mobile devices.
+
+> **Live Demo:** _Add your deployed Vercel/Netlify URL here once deployed._
 
 ---
 
-## Pages
+## Features
 
-- **Home (`/`)** — Introduction (`Aspiring Full Stack Developer`) and navigation links to every section.
-- **About (`/about`)** — Profile overview, Work Experience, Education, and Certifications.
-- **Skills (`/skills`)** — Categorized beginner-level skills across Frontend, Backend, Programming, Database, Cloud, and Tools.
-- **Education (`/education`)** — Academic timeline (MCA at Vishwakarma University, BCS at MGM University, HSC at Deogiri College, and SSC at S.B. High School).
-- **Projects (`/projects`)** — Highlights of **LifeSync**, **TaskFlow**, and **ExpenseEase** with descriptions and technologies used.
-- **Experience (`/experience`)** — Academic / Team Project details for the Placement Consultancy Website built on Wix.
-- **Resume (`/resume`)** — View or download my resume PDF.
-- **Contact (`/contact`)** — Clickable Email, GitHub, and LinkedIn links.
+- **Multi-Page Navigation:** Dedicated routes for each section using React Router (`BrowserRouter`) with automatic scroll-to-top on page changes.
+- **Minimal Dark Interface:** Simple black background (`#000000`), high-contrast white typography, and subtle blue accents.
+- **Responsive Design:** Adapts cleanly across desktop, tablet, and mobile viewports.
+- **Accessible Subtle Motion:** Lightweight CSS fade-in and hover transitions that respect `prefers-reduced-motion`.
+- **Centralized Content:** All portfolio text, education records, skills, projects, and links are managed from [src/data/portfolioData.js](src/data/portfolioData.js).
+- **Resume Support:** Direct browser preview and PDF download (`Vedika_Mande_Resume.pdf`) backed by `public/resume.pdf`.
+
+---
+
+## Pages & Routes
+
+| Route | Page | Description |
+| :--- | :--- | :--- |
+| `/` | Home | Hero headline, role (`Aspiring Full Stack Developer`), short intro, social links, and navigation buttons |
+| `/about` | About | Centered header, personal introduction with circular profile photo, Work Experience, Education cards, and Certifications |
+| `/skills` | Skills | Categorized skills across Frontend, Backend, Programming, Database, Cloud, and Tools |
+| `/education` | Education | Reverse-chronological academic qualifications (MCA, BCS, HSC, SSC) |
+| `/projects` | Projects | Overview of **LifeSync**, **TaskFlow**, and **ExpenseEase** with technologies used |
+| `/experience` | Experience | Academic / Team Project details for the Placement Consultancy Website (Wix) |
+| `/resume` | Resume | View Resume in a new tab or download the PDF directly |
+| `/contact` | Contact | Clickable Email, GitHub, and LinkedIn profile links |
+
+---
+
+## Projects Highlighted
+
+- **LifeSync** *(Personal Life Management Dashboard)* — React.js, JavaScript, CSS3
+- **TaskFlow** *(Task Management Application)* — React.js, Python, Flask, SQLite, REST API
+- **ExpenseEase** *(Personal Expense Tracker)* — Python, Flask, SQLite
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** React, React Router (`react-router-dom`), CSS3
-- **Build Tool:** Vite
-- **Linting:** Oxlint
+- **Library:** React (`react`, `react-dom`)
+- **Routing:** React Router (`react-router-dom`)
+- **Build Tool:** Vite (`@vitejs/plugin-react`)
+- **Styling:** Vanilla CSS3 with CSS custom properties (`variables.css`, `animations.css`)
+- **Linting:** Oxlint (`oxlint`)
 
 ---
 
-## Run Locally
+## Project Structure
+
+```text
+Vedika-Portfolio/
+├── public/
+│   ├── favicon.svg
+│   ├── passport_image.jpeg
+│   ├── resume.pdf
+│   └── images/
+│       └── profile.jpg
+├── src/
+│   ├── components/
+│   │   ├── About/
+│   │   ├── Contact/
+│   │   ├── Education/
+│   │   ├── Experience/
+│   │   ├── Home/
+│   │   ├── Navbar/
+│   │   ├── Projects/
+│   │   ├── Resume/
+│   │   ├── Skills/
+│   │   └── common/          # SectionHeading, SectionWrapper, SocialLinks
+│   ├── data/
+│   │   └── portfolioData.js # Central content and links configuration
+│   ├── styles/
+│   │   ├── animations.css
+│   │   └── variables.css
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** (LTS recommended) and **npm** installed on your machine.
+
+### Installation & Local Development
 
 1. Clone the repository:
    ```bash
    git clone https://github.com/vedikamande/Vedika-Portfolio.git
    cd Vedika-Portfolio
    ```
+
 2. Install dependencies:
    ```bash
    npm install
    ```
+
 3. Start the development server:
    ```bash
    npm run dev
    ```
-4. Open the local URL shown in the terminal (usually `http://localhost:5173`).
+
+4. Open the local URL printed in your terminal (by default `http://localhost:5173`).
 
 ---
 
 ## Available Scripts
 
-- `npm run dev` — Start the Vite development server
-- `npm run build` — Build the production bundle into `dist/`
-- `npm run preview` — Preview the production build locally
-- `npm run lint` — Run Oxlint checks
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Starts the Vite local development server with hot reload |
+| `npm run build` | Creates an optimized production build inside `dist/` |
+| `npm run preview` | Serves the `dist/` production build locally for testing |
+| `npm run lint` | Runs Oxlint code checks |
 
 ---
 
-## Connect
+## Deployment
 
-- **Email:** vedikamande14@gmail.com
-- **GitHub:** https://github.com/vedikamande
-- **LinkedIn:** https://www.linkedin.com/in/vedikamande14
+This project is ready to deploy on static/SPA hosting platforms such as **Vercel** or **Netlify**:
+
+- **Framework Preset:** Vite
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+
+---
+
+## Author & Contact
+
+**Vedika Mande**  
+Pune, Maharashtra, India
+
+- **Email:** [vedikamande14@gmail.com](mailto:vedikamande14@gmail.com)
+- **GitHub:** [https://github.com/vedikamande](https://github.com/vedikamande)
+- **LinkedIn:** [https://www.linkedin.com/in/vedikamande14](https://www.linkedin.com/in/vedikamande14)
