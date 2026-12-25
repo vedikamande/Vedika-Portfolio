@@ -5,8 +5,7 @@ export const portfolioInfo = {
   name: 'Vedika Mande',
   headline: "Hello, I'm Vedika Mande.",
   role: 'Aspiring Full Stack Developer',
-  shortIntro:
-    'MCA student from Pune, Maharashtra, India, building practical web applications with React, Python, Flask, and SQL.',
+  shortIntro: 'MCA student from Pune, Maharashtra, India.',
   location: 'Pune, Maharashtra, India',
   // Place your real PDF file inside the public/ folder (e.g., public/resume.pdf)
   resumeUrl: '/resume.pdf',
@@ -254,6 +253,14 @@ export const projectsData = {
       description:
         'A personal expense tracking application designed to record, organize, and monitor expenses. It helps users manage their spending and understand their expense patterns.',
       tech: ['Python', 'Flask', 'SQLite'],
+    },
+    {
+      id: 'student-registration-portal',
+      name: 'Student Registration Portal',
+      title: 'Group Project – Web-Based Registration & Admin Portal',
+      description:
+        'Collaborated on a group project to build a web-based Student Registration Portal featuring validated student registration, CET application, and enquiry forms, an admin dashboard to manage student records, secure JWT authentication, and a responsive interface across desktop and mobile devices.',
+      tech: ['Python', 'FastAPI', 'MongoDB', 'HTML', 'CSS', 'JavaScript', 'JWT'],
     },
   ],
 };

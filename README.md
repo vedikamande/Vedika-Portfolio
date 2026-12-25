@@ -25,7 +25,7 @@ A clean, minimal, multi-page personal portfolio website built with **React** and
 | `/about` | About | Centered header, personal introduction with circular profile photo, Work Experience, Education cards, and Certifications |
 | `/skills` | Skills | Categorized skills across Frontend, Backend, Programming, Database, Cloud, and Tools |
 | `/education` | Education | Reverse-chronological academic qualifications (MCA, BCS, HSC, SSC) |
-| `/projects` | Projects | Overview of **LifeSync**, **TaskFlow**, and **ExpenseEase** with technologies used |
+| `/projects` | Projects | Overview of **LifeSync**, **TaskFlow**, **ExpenseEase**, and **Student Registration Portal** with technologies used |
 | `/experience` | Experience | Academic / Team Project details for the Placement Consultancy Website (Wix) |
 | `/resume` | Resume | View Resume in a new tab or download the PDF directly |
 | `/contact` | Contact | Clickable Email, GitHub, and LinkedIn profile links |
@@ -37,6 +37,7 @@ A clean, minimal, multi-page personal portfolio website built with **React** and
 - **LifeSync** *(Personal Life Management Dashboard)* — React.js, JavaScript, CSS3
 - **TaskFlow** *(Task Management Application)* — React.js, Python, Flask, SQLite, REST API
 - **ExpenseEase** *(Personal Expense Tracker)* — Python, Flask, SQLite
+- **Student Registration Portal** *(Group Project)* — Python, FastAPI, MongoDB, HTML, CSS, JavaScript, JWT
 
 ---
 
