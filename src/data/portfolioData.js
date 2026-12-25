@@ -155,6 +155,16 @@ export const aboutData = {
       title: 'Great Learning – Basics of Object-Oriented Programming',
       issuer: 'Great Learning',
     },
+    {
+      id: 'udemy-python-basics',
+      title: 'Udemy – Python for Everyone Master the Basics of Programming',
+      issuer: 'Udemy',
+    },
+    {
+      id: 'canva-work-smarter-ai',
+      title: 'Canva Design School – Work smarter with AI',
+      issuer: 'Canva Design School',
+    },
   ],
 };
 
